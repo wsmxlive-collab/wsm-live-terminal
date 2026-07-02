@@ -1,0 +1,90 @@
+---
+// FILE: src/components/AcquisitionBanner.astro
+// Clean, self-contained Astro 6 responsive enterprise component
+---
+
+<div class="w-full bg-gradient-to-r from-blue-950/40 via-[#090d16] to-purple-950/30 border border-blue-500/20 rounded-xl p-6 font-mono my-8 shadow-2xl relative overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-500/5 via-transparent to-transparent pointer-events-none"></div>
+  
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <!-- LEFT SIDE: STRATEGIC ACQUISITION VALUE PROPOSITION -->
+    <div class="flex-1">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+        <span class="text-[10px] font-bold text-amber-400 uppercase tracking-widest">Strategic Enterprise Asset Sale</span>
+      </div>
+      <h2 class="text-base font-bold text-gray-100 uppercase tracking-tight mb-1">
+        Acquire the Full WSM Live Core Business Ecosystem
+      </h2>
+      <p class="text-xs text-gray-400 max-w-2xl leading-relaxed">
+        Own 100% of the proprietary automated multi-timeframe breakout engine, source code directories, active domain infrastructure, and production-ready terminal interfaces.
+      </p>
+    </div>
+
+    <!-- RIGHT SIDE: REAL-TIME CURRENCY VALUATION MATRIX -->
+    <div class="shrink-0 bg-gray-950/80 border border-gray-800 p-4 rounded-lg min-w-[280px] text-center md:text-right">
+      <div class="text-[10px] text-gray-500 uppercase tracking-wider mb-2 font-bold">Total Acquisition Valuation</div>
+      
+      <!-- Live Dynamic Price Display Area -->
+      <div id="wsm-valuation-display" class="text-xl font-bold text-emerald-400 mb-3 tracking-tight">
+        $200,000.00 <span class="text-xs text-gray-500 font-normal">USD</span>
+      </div>
+
+      <!-- Interactive Local Currency Selection Tabs -->
+      <div class="flex justify-center md:justify-end gap-1" id="wsm-currency-tabs">
+        <button data-currency="USD" data-rate="1" data-symbol="$" class="wsm-curr-tab px-2 py-1 text-[10px] font-bold border border-blue-500/40 bg-blue-950/40 text-blue-400 rounded cursor-pointer transition">USD</button>
+        <button data-currency="INR" data-rate="83.50" data-symbol="₹" class="wsm-curr-tab px-2 py-1 text-[10px] font-bold border border-gray-800 bg-gray-900 text-gray-400 rounded cursor-pointer transition hover:border-gray-700">INR</button>
+        <button data-currency="AED" data-rate="3.67" data-symbol="Dhs " class="wsm-curr-tab px-2 py-1 text-[10px] font-bold border border-gray-800 bg-gray-900 text-gray-400 rounded cursor-pointer transition hover:border-gray-700">AED</button>
+        <button data-currency="EUR" data-rate="0.92" data-symbol="€" class="wsm-curr-tab px-2 py-1 text-[10px] font-bold border border-gray-800 bg-gray-900 text-gray-400 rounded cursor-pointer transition hover:border-gray-700">EUR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORPORATE COMPLIANCE GATEWAY LINK -->
+  <div class="mt-4 pt-3 border-t border-gray-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <p class="text-[10px] text-gray-500 max-w-3xl leading-normal italic">
+      <strong>Regulatory Safe-Harbor Disclaimer:</strong> This statement constitutes a private, commercial offer for a complete physical and digital asset transfer. This is not an offering of fractional investment shares, public securities, or regulated financial instruments. All acquisition inquiries undergo identity verification.
+    </p>
+    <a href="mailto:contact@://wsmlive.com" class="shrink-0 text-[11px] font-bold text-blue-400 hover:text-blue-300 no-underline hover:underline whitespace-nowrap">
+      Initiate M&A Contact ➔
+    </a>
+  </div>
+</div>
+
+<!-- CLIENT SIDE DYNAMIC SCALE ENGINE -->
+<script is:inline>
+  (function initializeValuationMatrix() {
+    const displayElement = document.getElementById("wsm-valuation-display");
+    const tabContainer = document.getElementById("wsm-currency-tabs");
+    if (!displayElement || !tabContainer) return;
+
+    const baseAmountUSD = 200000;
+    const currencyButtons = tabContainer.querySelectorAll(".wsm-curr-tab");
+
+    currencyButtons.forEach(btn => {
+      btn.addEventListener("click", function() {
+        // Reset classes across all non-active tabs
+        currencyButtons.forEach(b => {
+          b.classList.remove("border-blue-500/40", "bg-blue-950/40", "text-blue-400");
+          b.classList.add("border-gray-800", "bg-gray-900", "text-gray-400");
+        });
+
+        // Highlight selected active tab layout styles
+        this.classList.remove("border-gray-800", "bg-gray-900", "text-gray-400");
+        this.classList.add("border-blue-500/40", "bg-blue-950/40", "text-blue-400");
+
+        const structuralRate = Number(this.getAttribute("data-rate"));
+        const currencySymbol = this.getAttribute("data-symbol");
+        const currencyName = this.getAttribute("data-currency");
+
+        // Calculate converted asset value metrics
+        const calculatedAmount = baseAmountUSD * structuralRate;
+        
+        displayElement.innerHTML = `${currencySymbol}${calculatedAmount.toLocaleString(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })} <span class="text-xs text-gray-500 font-normal">${currencyName}</span>`;
+      });
+    });
+  })();
+</script>

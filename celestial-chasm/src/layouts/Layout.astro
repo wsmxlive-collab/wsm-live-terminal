@@ -16,12 +16,14 @@ const isCryptoActive = currentPath === '/crypto';
 const isBlogActive = currentPath === '/blog';
 const isLegalActive = currentPath === '/legal';
 
-const navItems = [
 
+const navItems = [
   { href: '/crypto', label: 'Crypto Terminal', active: isCryptoActive },
   { href: '/blog', label: 'Analysis & Blog', active: isBlogActive },
+  { href: '/premium-terminal', label: '⭐ Premium Breakout', active: currentPath === '/premium-terminal' }, // 👈 Added smoothly here
   { href: '/legal', label: 'Legal & Support', active: isLegalActive },
 ];
+
 ---
 
 <!doctype html>
@@ -105,9 +107,34 @@ const navItems = [
         </div>
 
       </div>
-      <div class="mt-8 pt-4 border-t border-gray-800 text-center text-[10px] text-gray-600">
-        © 2026 WSM Live. Watchlist Data Ingestion Matrix Streams via Shared Watchlist ID #335875673.
-      </div>
+<!-- ================================================================= -->
+<!-- ENTERPRISE INTEGRATED FOOTER LAYER -->
+<!-- ================================================================= -->
+<div class="mt-12 pt-6 border-t border-gray-900 font-mono text-[10px] text-gray-500">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 max-w-[1650px] mx-auto px-2">
+    
+    <!-- LEFT ZONE: REAL-TIME DATA INDEX ATTRIBUTION -->
+    <div class="flex items-center gap-2 text-left">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-500/50"></span>
+      <p class="m-0 leading-relaxed text-gray-500/80">
+        © 2026 WSM Live. Real-time index and cryptographic market matrix streams verified via local datafeed protocols.
+      </p>
+    </div>
+
+    <!-- RIGHT ZONE: SYSTEM DESTINATION NAVIGATION LINKS -->
+    <div class="flex items-center gap-4 sm:justify-end text-right">
+      <a href="/legal" class="text-gray-500 hover:text-gray-300 no-underline transition-colors duration-150">
+        Privacy & Terms
+      </a>
+      <span class="text-gray-800">|</span>
+      <a href="/corporate" class="text-blue-400 hover:text-blue-300 no-underline font-bold bg-blue-950/20 border border-blue-900/30 px-2 py-0.5 rounded transition-all duration-150 hover:border-blue-500/30 shadow-sm">
+        💼 Strategic M&A Asset Sale
+      </a>
+    </div>
+
+  </div>
+</div>
+
     </footer>
 
     <script is:inline>

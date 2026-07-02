@@ -1,0 +1,241 @@
+---
+// FILE: src/pages/corporate.astro
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="WSM Live — Enterprise Strategic Acquisition Portal">
+  <div class="max-w-[1200px] mx-auto py-12 px-4 font-mono select-none relative z-10">
+    
+    <!-- SUCCESSFUL SUBMISSION FLOATING POPUP BOX -->
+    <div id="wsm-success-toast" class="hidden fixed top-6 right-6 z-50 bg-[#070a0f] border-2 border-emerald-500 rounded-xl p-4 shadow-2xl max-w-sm font-mono">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Transmission Initialized</h4>
+      </div>
+      <p class="text-[11px] text-gray-300 leading-relaxed">
+        Your acquisition inquiry parameter logs have been securely compiled. Please complete delivery via your system email gateway window.
+      </p>
+    </div>
+
+    <!-- Header Node -->
+    <div class="border border-blue-500/20 bg-[#070a0f] rounded-xl p-8 mb-8 text-center relative overflow-hidden">
+      <div class="text-[11px] font-bold text-amber-400 uppercase tracking-widest mb-2">Mergers & Acquisitions</div>
+      <h1 class="text-sm font-bold text-gray-100 uppercase tracking-tight mb-2">
+        WSM Live Ecosystem Asset Portfolio
+      </h1>
+      <p class="text-xs text-gray-400 max-w-xl mx-auto leading-relaxed">
+        Reviewing expressions of interest for the complete transfer of proprietary terminal assets, digital infrastructure, and core codebase components.
+      </p>
+    </div>
+
+    <!-- 3-COLUMN INVENTORY MATRIX GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      
+      
+      <div class="border border-gray-800 bg-[#0c1017] p-5 rounded-lg flex flex-col justify-between">
+        <div>
+          <h3 class="text-xs font-bold text-blue-400 uppercase mb-3">1. Domain & Identity</h3>
+          <ul class="text-[11px] text-gray-400 space-y-2.5 list-none p-0 m-0">
+            <li>• Premium Root Domain: <span class="text-gray-200 font-bold">wsmlive.com</span></li>
+            <li>• Cloudflare Routing Infrastructure</li>
+            <li>• Custom DNS Server Profiles</li>
+            <li>• Active Business Email: <span class="text-gray-300">contact@wsmlive.com</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Box 2: Codebase & Engineering -->
+      <div class="border border-gray-800 bg-[#0c1017] p-5 rounded-lg flex flex-col justify-between">
+        <div>
+          <h3 class="text-xs font-bold text-blue-400 uppercase mb-3">2. Core Repositories</h3>
+          <ul class="text-[11px] text-gray-400 space-y-2.5 list-none p-0 m-0">
+            <li>• Production Astro 6 Dashboard Architecture</li>
+            <li>• Compiled JS Technical Breakdown Algorithms</li>
+            <li>• Private Git Workflow System Directories</li>
+            <li>• Integrated Premium Security Route Gates</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Box 3: Production Tech Stack Specifications -->
+      <div class="border border-blue-900/30 bg-[#0d131f]/50 p-5 rounded-lg flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-16 h-16 bg-blue-500/5 rounded-full blur-xl pointer-events-none"></div>
+        <div>
+          <h3 class="text-xs font-bold text-emerald-400 uppercase mb-3 flex items-center gap-1.5">
+            <span class="w-1 h-1 bg-emerald-500 rounded-full"></span>
+            3. Infrastructure Stack
+          </h3>
+          <ul class="text-[11px] text-gray-400 space-y-2.5 list-none p-0 m-0">
+            <li>• Framework: <span class="text-gray-200 font-bold">Astro 6 / TypeScript</span> (Ultra Fast SSR)</li>
+            <li>• Engine: <span class="text-gray-200">TradingView Developer API Integration</span></li>
+            <li>• Edge Hosting: <span class="text-gray-200 font-bold">Cloudflare Global Pages Network</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MULTI-CURRENCY VALUATION DISPLAY MODULE -->
+    <div class="border border-emerald-500/20 bg-gray-950 p-6 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+      <div>
+        <h4 class="text-xs font-bold text-gray-300 uppercase mb-1">Target Asset Valuation Range</h4>
+        <p class="text-[11px] text-gray-500 max-w-md">Evaluated based on codebase architecture completeness, core systems scalability, and asset growth potential.</p>
+      </div>
+      <div class="text-center md:text-right min-w-[320px]">
+        <div id="wsm-page-valuation" class="text-base font-bold text-emerald-400 tracking-tight">
+          $25,000.00+ <span class="text-[10px] text-gray-500 font-normal block sm:inline">(Open to Offers)</span>
+        </div>
+        <div class="flex flex-wrap gap-1 justify-center md:justify-end mt-3" id="wsm-page-tabs">
+          <button data-rate="1" data-symbol="$" data-curr="USD" class="wsm-p-btn text-[9px] font-bold px-2 py-0.5 border border-blue-500/40 bg-blue-950/40 text-blue-400 rounded cursor-pointer transition duration-150">USD</button>
+          <button data-rate="83.50" data-symbol="₹" data-curr="INR" class="wsm-p-btn text-[9px] font-bold px-2 py-0.5 border border-gray-800 bg-gray-900 text-gray-400 rounded cursor-pointer transition duration-150 hover:border-gray-700">INR</button>
+          <button data-rate="3.67" data-symbol="Dhs " data-curr="AED" class="wsm-p-btn text-[9px] font-bold px-2 py-0.5 border border-gray-800 bg-gray-900 text-gray-400 rounded cursor-pointer transition duration-150 hover:border-gray-700">AED</button>
+          <button data-rate="0.94" data-symbol="€" data-curr="EUR" class="wsm-p-btn text-[9px] font-bold px-2 py-0.5 border border-gray-800 bg-gray-900 text-gray-400 rounded cursor-pointer transition duration-150 hover:border-gray-700">EUR</button>
+          <button data-rate="0.79" data-symbol="£" data-curr="GBP" class="wsm-p-btn text-[9px] font-bold px-2 py-0.5 border border-gray-800 bg-gray-900 text-gray-400 rounded cursor-pointer transition duration-150 hover:border-gray-700">GBP</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECURE INTERACTIVE PROSPECTUS INQUIRY MODULE -->
+    <div class="border border-gray-800 bg-[#080b11] p-6 rounded-xl mb-16 relative z-30 pointer-events-auto">
+      <h3 class="text-xs font-bold text-gray-200 uppercase mb-3 flex items-center gap-2">
+        <span class="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></span>
+        Submit Private Acquisition Inquiry
+      </h3>
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <input type="email" id="wsm-buyer-email" placeholder="Your Corporate Email" class="w-full bg-[#0c1017] border border-gray-800 rounded p-2.5 text-xs text-gray-200 focus:outline-none focus:border-blue-500 font-mono transition-colors" />
+            <div id="email-error" class="hidden text-[10px] text-red-500 mt-1 font-bold">⚠️ Required: Please enter your email address here.</div>
+          </div>
+          <div>
+            <input type="text" id="wsm-buyer-offer" placeholder="Proposed Acquisition Offer (Optional)" class="w-full bg-[#0c1017] border border-gray-800 rounded p-2.5 text-xs text-gray-200 focus:outline-none focus:border-blue-500 font-mono" />
+          </div>
+        </div>
+        <div>
+          <textarea id="wsm-buyer-message" rows="3" placeholder="Outline your specific portfolio interest or partnership proposal details..." class="w-full bg-[#0c1017] border border-gray-800 rounded p-2.5 text-xs text-gray-200 focus:outline-none focus:border-blue-500 font-mono resize-none transition-colors"></textarea>
+          <div id="message-error" class="hidden text-[10px] text-red-500 mt-1 font-bold">⚠️ Required: Please insert your proposal text here to submit.</div>
+        </div>
+        
+        <div class="pt-2 relative z-50 pointer-events-auto">
+          <button id="wsm-submit-inquiry" type="button" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded text-[11px] font-bold uppercase tracking-wider transition duration-150 block w-full sm:w-auto cursor-pointer relative z-50 shadow-xl select-none">
+            Transmit Secured Message ➔
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Regulatory Footer -->
+    <p class="text-[10px] text-gray-500 italic leading-relaxed text-center block max-w-3xl mx-auto relative z-10">
+      <strong>Legal Notice:</strong> This portfolio overview is intended solely for private discussion purposes regarding digital enterprise asset transfers. It does not constitute financial advisory operations, public crowdfunding, or securities issuances. Direct all formal corporate inquiries to 
+      <a href="mailto:contact@://wsmlive.com" class="text-blue-400 no-underline hover:underline font-bold inline-block break-all ml-0.5">contact@wsmlive.com</a>.
+    </p>
+
+  </div>
+</Layout>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    
+    // 1. Currency Switching Matrix Calculator
+    const displayElement = document.getElementById("wsm-page-valuation");
+    const currencyButtons = document.querySelectorAll(".wsm-p-btn");
+    const baseValuationUSD = 25000; 
+
+    if (currencyButtons && displayElement) {
+      currencyButtons.forEach(btn => {
+        btn.addEventListener("click", function(e) {
+          e.preventDefault();
+          currencyButtons.forEach(b => {
+            b.classList.remove("border-blue-500/40", "bg-blue-950/40", "text-blue-400");
+            b.classList.add("border-gray-800", "bg-gray-900", "text-gray-400");
+          });
+          this.classList.remove("border-gray-800", "bg-gray-900", "text-gray-400");
+          this.classList.add("border-blue-500/40", "bg-blue-950/40", "text-blue-400");
+
+          const targetRate = Number(this.getAttribute("data-rate"));
+          const targetSymbol = this.getAttribute("data-symbol");
+          const targetCurrency = this.getAttribute("data-curr");
+          const finalComputedValue = baseValuationUSD * targetRate;
+          
+          displayElement.innerHTML = `${targetSymbol}${finalComputedValue.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          })}+ <span class="text-[10px] text-gray-500 font-normal block sm:inline">(${targetCurrency} - Open to Offers)</span>`;
+        });
+      });
+    }
+
+    // 2. High-Responsiveness Local Redirection & Auto-Wipe Processing Engine
+    const activeSubmitBtn = document.getElementById("wsm-submit-inquiry");
+    const dynamicToast = document.getElementById("wsm-success-toast");
+    
+    const emailField = document.getElementById("wsm-buyer-email");
+    const offerField = document.getElementById("wsm-buyer-offer");
+    const messageField = document.getElementById("wsm-buyer-message");
+    
+    const emailError = document.getElementById("email-error");
+    const messageError = document.getElementById("message-error");
+
+    if (activeSubmitBtn) {
+      activeSubmitBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        let isValid = true;
+        
+        emailField.classList.remove("border-red-500", "bg-red-950/10");
+        emailError.classList.add("hidden");
+        messageField.classList.remove("border-red-500", "bg-red-950/10");
+        messageError.classList.add("hidden");
+
+        const buyerEmail = emailField.value.trim();
+        const buyerOffer = offerField.value.trim() || "Open Price Valuation";
+        const buyerMsg = messageField.value.trim();
+
+        if (!buyerEmail) {
+          isValid = false;
+          emailField.classList.add("border-red-500", "bg-red-950/10");
+          emailError.classList.remove("hidden");
+        }
+        
+        if (!buyerMsg) {
+          isValid = false;
+          messageField.classList.add("border-red-500", "bg-red-950/10");
+          messageError.classList.remove("hidden");
+        }
+
+        if (!isValid) return; 
+
+        // INSTANT RESPONSE LOGIC: Instantly change look to success state
+        activeSubmitBtn.innerText = "TRANSMITTING DATA...";
+        
+        // Triggers the green transmission alert toast instantly into view
+        if (dynamicToast) {
+          dynamicToast.classList.remove("hidden");
+        }
+
+        const mailSubject = encodeURIComponent("WSM Live Ecosystem Acquisition Inquiry");
+        const mailBodyRaw = "Hello WSM Live Team,\n\n" +
+                            "An acquisition inquiry has been generated from your site terminal portal.\n\n" +
+                            "• Buyer Contact Email: " + buyerEmail + "\n" +
+                            "• Proposed Allocation Offer: " + buyerOffer + "\n\n" +
+                            "• Proposal Framework Details:\n" + buyerMsg + "\n\n" +
+                            "Best regards,";
+
+        const mailContents = encodeURIComponent(mailBodyRaw);
+
+        // Executes native absolute link routing
+        window.location.href = "mailto:contact@://wsmlive.com" + mailSubject + "&body=" + mailContents;
+
+        // HIGH RESPONSE AUTO-WIPE: Clear text parameters instantly so info doesn't hang on screen
+        setTimeout(() => {
+          emailField.value = "";
+          offerField.value = "";
+          messageField.value = "";
+          
+          activeSubmitBtn.innerText = "TRANSMIT SECURED MESSAGE ➔";
+          
+          setTimeout(() => { if (dynamicToast) dynamicToast.classList.add("hidden"); }, 4000);
+        }, 500);
+      });
+    }
+  });
+</script>
