@@ -52,6 +52,20 @@ const navItems = [
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <meta name="google-site-verification" content="asYX5oHkhR8GPcXd-rYhbhLcuQvzzTnILi8P0G1EBJY" />
+
+ <!-- Global GA4 Configuration Block -->
+<script async src="https://googletagmanager.com"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-S44NN6LZZD', {
+    page_path: window.location.pathname,
+  });
+</script>
+
+
     <title>{title}</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
