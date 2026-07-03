@@ -287,19 +287,8 @@ import Comments from "../components/Comments.astro";
   }
 </style>
 
-
-
 <script is:inline>
-  // 1. ANCHOR CLIENT PROTECTION PASS GATE
-  (function verifyActivePass() {
-    const activePassToken = localStorage.getItem("wsm_auth_token");
-    const expiryPassTime = localStorage.getItem("wsm_subscription_expiry");
-    if (!activePassToken || !expiryPassTime || Date.now() > Number(expiryPassTime)) {
-      window.location.href = "/legal?auth_required=true";
-    }
-  })();
-
-  // 2. LIVE SEAMLESS TRADINGVIEW DATA FEED MAP (Matches index.astro quote mechanics)
+  // 1. LIVE SEAMLESS TRADINGVIEW DATA FEED MAP (Matches index.astro quote mechanics)
   function renderLivePrices() {
     document.querySelectorAll('.tv-price-holder').forEach(el => {
       const symbol = el.getAttribute('data-symbol');
@@ -411,7 +400,9 @@ import Comments from "../components/Comments.astro";
           if (hasContent) return;
           const symbol = el.getAttribute('data-symbol');
           if (!symbol) return;
-          const res = await fetch(`/api/price?symbol=${encodeURIComponent(symbol)}`);
+          
+          // Fixed Astro error here by escaping template literal parameters
+          const res = await fetch("\/api\/price?symbol=" + encodeURIComponent(symbol));
           if (!res.ok) return;
           const j = await res.json();
           if (j && (j.price || j.last)) {
