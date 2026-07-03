@@ -13,7 +13,6 @@ Both growth and industrial averages logged synchronized breakouts, verifying bro
 
 ## Industrial Accumulation Desk
 
-![Trading Desk Workspace Display](https://pexels.com)
 
 * **Index Synchronization:** Momentum flags have now resolved into primary ascending expansions.
 * **Next Overhead Target:** Analysts pin the secondary macro cluster at the top margin intervals.

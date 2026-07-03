@@ -13,7 +13,6 @@ Domestic institutions absorbed early global sell pressure, sparking massive shor
 
 ## Emerging Markets Matrix
 
-![Indian Financial Infrastructure Representation](https://pexels.com)
 
 * **Nifty Weight Factors:** Core energy and communications conglomerates drove over 120 points of the recovery arc.
 * **FII Activity:** Foreign portfolio inflows turned positive for the first time in consecutive tracking intervals.
