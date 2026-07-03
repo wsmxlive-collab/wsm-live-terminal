@@ -1,7 +1,7 @@
 ---
 title: "US Market Holiday Analysis: Independence Day Recess Triggers Institutional Capital Shifts and Global Liquidity Rebalancing"
 description: "An in-depth look at global market microstructure during the US July 4th Independence Day closing, analyzing historical performance trends and asset realignments."
-pubDate: 2026-07-03
+pubDate: 2026-07-03T18:00:00Z
 category: "usa-stock-news"
 author: "WSM Terminal Admin"
 currentPrice: "Market Paused"

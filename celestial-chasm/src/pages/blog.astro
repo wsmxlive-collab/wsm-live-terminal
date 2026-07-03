@@ -42,10 +42,12 @@ const categoryLabels: Record<string, string> = {
     <!-- Feed Container List layout -->
     <div class="space-y-4" id="archive-list-container">
       {mappedPosts.map((post) => (
-        <article 
-          class="border border-gray-800/80 bg-[#0c1017] rounded-xl p-5 hover:border-blue-500/40 transition-all duration-200 hidden shadow-md"
+       <article
+          class="border border-gray-800/80 bg-[#0c1017] rounded-xl p-5 hover:border-blue-500/40 transition-all duration-200 shadow-md"
           data-category={post.data.category}
         >
+
+
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-500 mb-2">
             <span class="bg-gray-900 text-gray-400 border border-gray-800 px-2 py-0.5 rounded uppercase font-bold tracking-wide">
               {categoryLabels[post.data.category] || post.data.category}
