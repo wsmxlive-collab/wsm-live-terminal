@@ -1,0 +1,430 @@
+---
+// FILE: src/pages/live-terminal.astro
+import Layout from "../layouts/Layout.astro";
+import Comments from "../components/Comments.astro";
+---
+
+
+
+
+<Layout title="WSM Live — Premium Multi-Grid Trading Terminal">
+  <div class="w-full bg-[#05080c] font-mono mt-8 text-[#8da2bb] text-xs antialiased selection:bg-blue-500/30 selection:text-blue-200 relative overflow-x-hidden">
+    
+    <!-- DASHBOARD MASTER BANNER BLOCK -->
+    <div class="w-full text-center border-y border-gray-800/60 bg-[#090f17] py-5 mb-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.16),transparent_38%),radial-gradient(circle_at_top_right,rgba(167,139,250,0.16),transparent_34%)] pointer-events-none"></div>
+      <div class="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:24px_24px]"></div>
+      <div class="relative z-10 flex flex-col items-center gap-2">
+        <div class="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-cyan-300">
+          <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          Live Terminal Access • Live Intelligence
+        </div>
+        <h1 class="text-xs font-bold uppercase tracking-[0.15em] text-gray-200 flex items-center justify-center gap-2">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+          WSM  Live Automated Breakout Stream Terminal Workspace
+        </h1>
+      </div>
+    </div>
+    <!-- SECTION 1: Precious Metals (Gold Theme) -->
+    <section class="section-shell precious-metals-gold border border-amber-500/20 rounded-xl p-4 shadow-[0_0_50px_rgba(245,158,11,0.02)] backdrop-blur-xl mb-8">
+      <div class="border-l-2 border-amber-500 bg-gradient-to-r from-amber-950/30 to-transparent px-3 py-2 rounded-r-md flex justify-between items-center mb-4">
+        <h2 class="font-bold text-amber-400 uppercase tracking-[0.12em] text-[11px] flex items-center gap-2">
+          <span class="text-amber-500 text-shadow-gold font-sans">█</span> || PRECIOUS METALS LIVE STREAM TERMINAL
+        </h2>
+        <span class="text-[10px] font-mono text-amber-500 bg-amber-950/30 px-2 py-0.5 rounded border border-amber-500/30">COMEX Live</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Gold Card -->
+        <div class="bg-[#070b12] p-4 rounded-lg border border-amber-500/10 hover:border-amber-500/30 transition-all duration-300 flex flex-col live-asset-box" id="box-gold">
+          <div class="flex items-center justify-between border-b border-gray-900 pb-2 mb-1">
+            <span class="text-xs font-mono font-bold text-amber-200/90 flex items-center gap-1.5">🥇 Gold Spot (XAU/USD)</span>
+            <button class="chart-toggle-btn p-1.5 rounded border border-gold-500/30 bg-amber-950/40 text-amber-400 hover:bg-amber-600 hover:text-white transition-all cursor-pointer flex-shrink-0" title="Toggle Breakout Scale Canvas">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </button>
+          </div>
+          <!-- SingleQuoteWidget injects compact tracking values here -->
+          <div class="tv-price-holder min-h-[36px] w-full flex items-center" id="gold-price-matrix" data-symbol="TVC:GOLD"></div>
+          <div class="w-full hidden overflow-hidden rounded border border-gray-800 transition-all duration-300 chart-pane" id="chart-pane-gold"></div>
+        </div>
+
+        <!-- Silver Card -->
+        <div class="bg-[#070b12] p-4 rounded-lg border border-amber-500/10 hover:border-amber-500/30 transition-all duration-300 flex flex-col live-asset-box" id="box-silver">
+          <div class="flex items-center justify-between border-b border-gray-900 pb-2 mb-1">
+            <span class="text-xs font-mono font-bold text-amber-200/90 flex items-center gap-1.5">🥈 Silver Spot (XAG/USD)</span>
+            <button class="chart-toggle-btn p-1.5 rounded border border-silver-500/30 bg-amber-950/40 text-amber-400 hover:bg-amber-600 hover:text-white transition-all cursor-pointer flex-shrink-0" title="Toggle Breakout Scale Canvas">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </button>
+          </div>
+          <div class="tv-price-holder min-h-[36px] w-full flex items-center" id="silver-price-matrix" data-symbol="TVC:SILVER"></div>
+          <div class="w-full hidden overflow-hidden rounded border border-gray-800 transition-all duration-300 chart-pane" id="chart-pane-silver"></div>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION 2: Commodities & Energy (Blue Theme) -->
+    <section class="section-shell commodities-energy-blue border border-blue-500/20 rounded-xl p-4 shadow-[0_0_50px_rgba(59,130,246,0.02)] backdrop-blur-xl mb-8">
+      <div class="border-l-2 border-blue-500 bg-gradient-to-r from-blue-950/30 to-transparent px-3 py-2 rounded-r-md flex justify-between items-center mb-4">
+        <h2 class="font-bold text-blue-400 uppercase tracking-[0.12em] text-[11px] flex items-center gap-2">
+          <span class="text-blue-500 text-shadow-blue font-sans">█</span> || COMMODITIES & ENERGY LIVE STREAM TERMINAL
+        </h2>
+        <span class="text-[10px] font-mono text-blue-400 bg-blue-950/30 px-2 py-0.5 rounded border border-blue-500/30">NYMEX Live</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Crude Oil Card -->
+        <div class="bg-[#070b12] p-4 rounded-lg border border-blue-500/10 hover:border-blue-500/30 transition-all duration-300 flex flex-col live-asset-box" id="box-crude">
+          <div class="flex items-center justify-between border-b border-gray-900 pb-2 mb-1">
+            <span class="text-xs font-mono font-bold text-blue-200/90 flex items-center gap-1.5">🛢️ Crude Oil WTI (USOIL)</span>
+            <button class="chart-toggle-btn p-1.5 rounded border border-blue-500/30 bg-blue-950/40 text-blue-400 hover:bg-blue-600 hover:text-white transition-all cursor-pointer flex-shrink-0" title="Toggle Breakout Scale Canvas">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </button>
+          </div>
+          <div class="tv-price-holder min-h-[36px] w-full flex items-center" id="crude-price-matrix" data-symbol="TVC:USOIL"></div>
+          <div class="w-full hidden overflow-hidden rounded border border-gray-800 transition-all duration-300 chart-pane" id="chart-pane-crude"></div>
+        </div>
+
+        <!-- Natural Gas Card -->
+        <div class="bg-[#070b12] p-4 rounded-lg border border-blue-500/10 hover:border-blue-500/30 transition-all duration-300 flex flex-col live-asset-box" id="box-natgas">
+          <div class="flex items-center justify-between border-b border-gray-900 pb-2 mb-1">
+            <span class="text-xs font-mono font-bold text-blue-200/90 flex items-center gap-1.5">🔥 Natural Gas (NATURALGAS)</span>
+            <button class="chart-toggle-btn p-1.5 rounded border border-blue-500/30 bg-blue-950/40 text-blue-400 hover:bg-blue-600 hover:text-white transition-all cursor-pointer flex-shrink-0" title="Toggle Breakout Scale Canvas">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </button>
+          </div>
+          <div class="tv-price-holder min-h-[36px] w-full flex items-center" id="natgas-price-matrix" data-symbol="CAPITALCOM:NATURALGAS"></div>
+          <div class="w-full hidden overflow-hidden rounded border border-gray-800 transition-all duration-300 chart-pane" id="chart-pane-natgas"></div>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION 3: Cryptocurrency (Green Theme) -->
+    <section class="section-shell cryptocurrency-green border border-emerald-500/20 rounded-xl p-4 shadow-[0_0_50px_rgba(16,185,129,0.02)] backdrop-blur-xl mb-8">
+      <div class="border-l-2 border-emerald-500 bg-gradient-to-r from-emerald-950/30 to-transparent px-3 py-2 rounded-r-md mb-4">
+        <h2 class="font-bold text-emerald-400 uppercase tracking-[0.12em] text-[11px] flex items-center gap-2">
+          <span class="text-emerald-500 text-shadow-green font-sans">█</span> || CRYPTOCURRENCY LIVE STREAM TERMINAL
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Bitcoin Card -->
+        <div class="bg-[#070b12] p-4 rounded-lg border border-emerald-500/10 hover:border-emerald-500/30 transition-all duration-300 flex flex-col asset-card" data-ticker="BINANCE:BTCUSDT">
+          <div class="flex items-center justify-between border-b border-gray-900 pb-2 mb-1">
+            <span class="text-xs font-mono font-bold text-emerald-200/90 flex items-center gap-1.5">
+              <span class="text-amber-500 font-sans font-bold">₿</span> Bitcoin (BTC/USD)
+            </span>
+            <button class="chart-toggle-btn p-1.5 rounded border border-emerald-500/30 bg-emerald-950/40 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all cursor-pointer flex-shrink-0" title="Toggle Breakout Scale Canvas">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </button>
+          </div>
+          <div class="price-holder tv-price-holder min-h-[36px] w-full flex items-center" id="btc-price-matrix" data-symbol="BINANCE:BTCUSDT"></div>
+          <div class="chart-container hidden w-full rounded border border-gray-700 overflow-hidden bg-[#0c1017]" id="chart-btc"></div>
+        </div>
+
+        <!-- Ethereum Card -->
+        <div class="bg-[#070b12] p-4 rounded-lg border border-emerald-500/10 hover:border-emerald-500/30 transition-all duration-300 flex flex-col asset-card" data-ticker="BINANCE:ETHUSDT">
+          <div class="flex items-center justify-between border-b border-gray-900 pb-2 mb-1">
+            <span class="text-xs font-mono font-bold text-emerald-200/90 flex items-center gap-1.5">
+              <span class="text-indigo-400 font-sans font-bold">Ξ</span> Ethereum (ETH/USD)
+            </span>
+            <button class="chart-toggle-btn p-1.5 rounded border border-emerald-500/30 bg-emerald-950/40 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all cursor-pointer flex-shrink-0" title="Toggle Breakout Scale Canvas">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </button>
+          </div>
+          <div class="price-holder tv-price-holder min-h-[36px] w-full flex items-center" id="eth-price-matrix" data-symbol="BINANCE:ETHUSDT"></div>
+          <div class="chart-container hidden w-full rounded border border-gray-700 overflow-hidden bg-[#0c1017]" id="chart-eth"></div>
+        </div>
+
+        <!-- Solana Card -->
+        <div class="bg-[#070b12] p-4 rounded-lg border border-emerald-500/10 hover:border-emerald-500/30 transition-all duration-300 flex flex-col asset-card" data-ticker="BINANCE:SOLUSDT">
+          <div class="flex items-center justify-between border-b border-gray-900 pb-2 mb-1">
+            <span class="text-xs font-mono font-bold text-emerald-200/90">Solana (SOL/USD)</span>
+            <button class="chart-toggle-btn p-1.5 rounded border border-emerald-500/30 bg-emerald-950/40 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all cursor-pointer flex-shrink-0" title="Toggle Breakout Scale Canvas">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </button>
+          </div>
+          <div class="price-holder tv-price-holder min-h-[36px] w-full flex items-center" id="sol-price-matrix" data-symbol="BINANCE:SOLUSDT"></div>
+          <div class="chart-container hidden w-full rounded border border-gray-700 overflow-hidden bg-[#0c1017]" id="chart-sol"></div>
+        </div>
+
+        <!-- Litecoin Card -->
+        <div class="bg-[#070b12] p-4 rounded-lg border border-emerald-500/10 hover:border-emerald-500/30 transition-all duration-300 flex flex-col asset-card" data-ticker="BINANCE:LTCUSDT">
+          <div class="flex items-center justify-between border-b border-gray-900 pb-2 mb-1">
+            <span class="text-xs font-mono font-bold text-emerald-200/90">Litecoin (LTC/USD)</span>
+            <button class="chart-toggle-btn p-1.5 rounded border border-emerald-500/30 bg-emerald-950/40 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all cursor-pointer flex-shrink-0" title="Toggle Chart">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </button>
+          </div>
+          <div class="price-holder tv-price-holder min-h-[36px] w-full flex items-center" id="ltc-price-matrix" data-symbol="BINANCE:LTCUSDT"></div>
+          <div class="chart-container hidden w-full rounded border border-gray-700 overflow-hidden bg-[#0c1017]" id="chart-ltc"></div>
+        </div>
+
+        <!-- Dogecoin Card -->
+        <div class="bg-[#070b12] p-4 rounded-lg border border-emerald-500/10 hover:border-emerald-500/30 transition-all duration-300 flex flex-col asset-card" data-ticker="BINANCE:DOGEUSDT">
+          <div class="flex items-center justify-between border-b border-gray-900 pb-2 mb-1">
+            <span class="text-xs font-mono font-bold text-emerald-200/90">Dogecoin (DOGE/USD)</span>
+            <button class="chart-toggle-btn p-1.5 rounded border border-emerald-500/30 bg-emerald-950/40 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all cursor-pointer flex-shrink-0" title="Toggle Chart">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </button>
+          </div>
+          <div class="price-holder tv-price-holder min-h-[36px] w-full flex items-center" id="doge-price-matrix" data-symbol="BINANCE:DOGEUSDT"></div>
+          <div class="chart-container hidden w-full rounded border border-gray-700 overflow-hidden bg-[#0c1017]" id="chart-doge"></div>
+        </div>
+
+        <!-- Trumpcoin Card -->
+        <div class="bg-[#070b12] p-4 rounded-lg border border-emerald-500/10 hover:border-emerald-500/30 transition-all duration-300 flex flex-col asset-card" data-ticker="MEXC:TRUMPUSDT">
+          <div class="flex items-center justify-between border-b border-gray-900 pb-2 mb-1">
+            <span class="text-xs font-mono font-bold text-emerald-200/90">Trumpcoin (TRUMP/USD)</span>
+            <button class="chart-toggle-btn p-1.5 rounded border border-emerald-500/30 bg-emerald-950/40 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all cursor-pointer flex-shrink-0" title="Toggle Chart">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </button>
+          </div>
+          <div class="price-holder tv-price-holder min-h-[36px] w-full flex items-center" id="trump-price-matrix" data-symbol="MEXC:TRUMPUSDT"></div>
+          <div class="chart-container hidden w-full rounded border border-gray-700 overflow-hidden bg-[#0c1017]" id="chart-trump"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MASTER DESIGN DISCUSSIONS PANEL -->
+    <div class="bg-[#090d14] border border-gray-800 rounded-xl p-4 sm:p-6 shadow-xl max-w-[1650px] mx-auto mt-12 mb-12">
+      <Comments
+        channels="market-discussions, metals, global-macro, usa-dow-nifty50"
+        defaultTitle="Premium Terminal Intelligence Streams"
+      />
+    </div>
+
+  </div>
+</Layout>
+<style is:inline>
+  .section-shell {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 18px 55px rgba(0,0,0,0.45);
+  }
+  
+  /* Gold Stream Color Enhancements */
+  .precious-metals-gold {
+    background: linear-gradient(135deg, rgba(20, 14, 6, 0.95), rgba(13, 10, 5, 0.92));
+  }
+  .text-shadow-gold {
+    text-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+  }
+
+  /* Blue Stream Color Enhancements */
+  .commodities-energy-blue {
+    background: linear-gradient(135deg, rgba(7, 13, 24, 0.95), rgba(5, 9, 17, 0.92));
+  }
+  .text-shadow-blue {
+    text-shadow: 0 0 12px rgba(59, 130, 246, 0.6);
+  }
+
+  /* Green Stream Color Enhancements */
+  .cryptocurrency-green {
+    background: linear-gradient(135deg, rgba(6, 18, 14, 0.95), rgba(4, 12, 9, 0.92));
+  }
+  .text-shadow-green {
+    text-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+  }
+
+  /* Structural Core Asset Cards */
+  .live-asset-box, .asset-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(4, 7, 12, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+  
+  /* Hover Reactive Boundaries */
+  .precious-metals-gold .live-asset-box:hover {
+    transform: translateY(-2px);
+    border-color: rgba(245, 158, 11, 0.3);
+    box-shadow: 0 12px 30px rgba(245, 158, 11, 0.05);
+  }
+  .commodities-energy-blue .live-asset-box:hover {
+    transform: translateY(-2px);
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.05);
+  }
+  .cryptocurrency-green .asset-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(16, 185, 129, 0.3);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.05);
+  }
+
+  /* FIXED: Height increased to 126px so TradingView renders the price and details */
+  .tv-price-holder,
+  .tv-price-holder > div,
+  .tv-price-holder iframe {
+    display: block !important;
+    width: 100% !important;
+    height: 126px !important;
+    min-height: 126px !important;
+    max-height: 126px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* Optional: Scales down the widget slightly to fit your terminal theme perfectly */
+  .tv-price-holder iframe {
+    transform: scale(0.95);
+    transform-origin: top left;
+    width: 105% !important;
+  }
+
+  /* Chart Viewport Controls */
+  .chart-container, .chart-pane {
+    display: none;
+    height: 0px;
+    transition: height 250ms ease-in-out;
+  }
+  .chart-container.active-expanded, .chart-pane.active-expanded {
+    display: block !important;
+    height: 420px !important;
+    margin-top: 1rem;
+  }
+</style>
+
+
+
+<script is:inline>
+  // 1. ANCHOR CLIENT PROTECTION PASS GATE
+  (function verifyActivePass() {
+    const activePassToken = localStorage.getItem("wsm_auth_token");
+    const expiryPassTime = localStorage.getItem("wsm_subscription_expiry");
+    if (!activePassToken || !expiryPassTime || Date.now() > Number(expiryPassTime)) {
+      window.location.href = "/legal?auth_required=true";
+    }
+  })();
+
+  // 2. LIVE SEAMLESS TRADINGVIEW DATA FEED MAP (Matches index.astro quote mechanics)
+  function renderLivePrices() {
+    document.querySelectorAll('.tv-price-holder').forEach(el => {
+      const symbol = el.getAttribute('data-symbol');
+      if (!symbol || el.children.length > 0) return;
+
+      const qScript = document.createElement('script');
+      qScript.src = 'https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js';
+      qScript.async = true;
+      qScript.innerHTML = JSON.stringify({
+        symbol,
+        width: '100%',
+        colorTheme: 'dark',
+        isTransparent: true,
+        locale: 'en'
+      });
+      el.appendChild(qScript);
+    });
+  }
+
+  function initLivePrices() {
+    (function checkTradingViewAvailability(retries = 0) {
+      if (window.TradingView || retries > 20) {
+        renderLivePrices();
+        setTimeout(renderLivePrices, 1500);
+        setTimeout(renderLivePrices, 3500);
+      } else {
+        setTimeout(() => checkTradingViewAvailability(retries + 1), 300);
+      }
+    })();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLivePrices);
+  } else {
+    initLivePrices();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const interfacePanels = document.querySelectorAll('.asset-card, .live-asset-box');
+
+    function whenTradingViewReady(callback, retries = 0) {
+      if (window.TradingView || retries > 20) {
+        callback();
+      } else {
+        setTimeout(() => whenTradingViewReady(callback, retries + 1), 300);
+      }
+    }
+
+    interfacePanels.forEach(panel => {
+      const toggleButton = panel.querySelector('.chart-toggle-btn');
+      const hiddenCanvas = panel.querySelector('.chart-container, .chart-pane');
+
+      let embeddedSymbol = panel.getAttribute('data-ticker');
+      if (!embeddedSymbol) {
+        const quoteBox = panel.querySelector('[id$="-matrix"]');
+        if (quoteBox && quoteBox.id.includes('gold')) embeddedSymbol = 'TVC:GOLD';
+        else if (quoteBox && quoteBox.id.includes('silver')) embeddedSymbol = 'TVC:SILVER';
+        else if (quoteBox && quoteBox.id.includes('crude')) embeddedSymbol = 'TVC:USOIL';
+        else if (quoteBox && quoteBox.id.includes('natgas')) embeddedSymbol = 'CAPITALCOM:NATURALGAS';
+      }
+
+      const canvasIdentifier = hiddenCanvas ? hiddenCanvas.getAttribute('id') : null;
+      if (!toggleButton || !hiddenCanvas || !canvasIdentifier) return;
+
+      toggleButton.addEventListener('click', () => {
+        const isCurrentlyClosed = !hiddenCanvas.classList.contains('active-expanded');
+        if (isCurrentlyClosed) {
+          hiddenCanvas.classList.add('active-expanded');
+          hiddenCanvas.classList.remove('hidden');
+
+          if (panel.classList.contains('asset-card')) {
+            toggleButton.className = "chart-toggle-btn p-1.5 rounded border border-emerald-500/40 bg-emerald-950/60 text-emerald-400 hover:bg-emerald-600 transition-all cursor-pointer flex-shrink-0";
+          } else if (panel.closest('.precious-metals-gold')) {
+            toggleButton.className = "chart-toggle-btn p-1.5 rounded border border-amber-500/40 bg-amber-950/60 text-amber-400 hover:bg-amber-600 transition-all cursor-pointer flex-shrink-0";
+          } else {
+            toggleButton.className = "chart-toggle-btn p-1.5 rounded border border-blue-500/40 bg-blue-950/60 text-blue-400 hover:bg-blue-600 transition-all cursor-pointer flex-shrink-0";
+          }
+
+          whenTradingViewReady(() => {
+            if (embeddedSymbol && canvasIdentifier && hiddenCanvas.children.length === 0) {
+              new window.TradingView.widget({
+                width: "100%",
+                height: "100%",
+                symbol: embeddedSymbol,
+                interval: "D",
+                timezone: "Etc/UTC",
+                theme: "dark",
+                style: "1",
+                locale: "en",
+                container_id: canvasIdentifier,
+                aff_id: "167679"
+              });
+            }
+          });
+        } else {
+          hiddenCanvas.classList.remove('active-expanded');
+          hiddenCanvas.classList.add('hidden');
+          hiddenCanvas.innerHTML = '';
+          toggleButton.className = "chart-toggle-btn p-1.5 rounded border border-blue-500/30 bg-blue-950/40 text-blue-400 hover:bg-blue-600 hover:text-white transition-all cursor-pointer flex-shrink-0";
+        }
+      });
+    });
+
+    async function fetchFallbackPrices(retries = 0) {
+      const holders = Array.from(document.querySelectorAll('.tv-price-holder'));
+      await Promise.all(holders.map(async (el) => {
+        try {
+          const hasContent = el.children.length > 0 || (el.textContent && el.textContent.trim().length > 0);
+          if (hasContent) return;
+          const symbol = el.getAttribute('data-symbol');
+          if (!symbol) return;
+          const res = await fetch(`/api/price?symbol=${encodeURIComponent(symbol)}`);
+          if (!res.ok) return;
+          const j = await res.json();
+          if (j && (j.price || j.last)) {
+            const price = j.price || j.last;
+            el.textContent = Number(price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+          }
+        } catch (e) {
+          // silent
+        }
+      }));
+      if (retries < 6) setTimeout(() => fetchFallbackPrices(retries + 1), 2000);
+    }
+
+    setTimeout(() => fetchFallbackPrices(), 4000);
+  });
+</script>

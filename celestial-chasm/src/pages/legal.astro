@@ -42,7 +42,7 @@ import Layout from "../layouts/Layout.astro";
         role="tab"
         aria-selected="false"
       >
-        Contact
+        Contact & Support
       </button>
     </div>
 
@@ -104,7 +104,7 @@ import Layout from "../layouts/Layout.astro";
     </div>
 
     <div id="contact-panel" role="tabpanel" tabindex="0" class="tab-panel hidden text-gray-300" aria-labelledby="contact-tab">
-      <h2 class="text-2xl font-semibold text-gray-100 mb-4">Contact Us</h2>
+      <h2 class="text-2xl font-semibold text-gray-100 mb-4">Contact & Support</h2>
       <p class="mb-6">If you have any questions, concerns, or feedback regarding WSM Live Terminal, our legal documents, or any of our services, please reach out to our administration team:</p>
       
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
@@ -128,8 +128,10 @@ import Layout from "../layouts/Layout.astro";
           <a href="mailto:contact@wsmlive.com" class="text-gray-300 hover:text-blue-400 transition">contact@wsmlive.com</a>
         </div>
       </div>
+
       
-      <p class="text-sm text-gray-400">Our support team aims to respond to all inquiries within 24-48 business hours. Thank you for being part of the WSM Live community!</p>
+      
+      <p class="text-sm text-gray-400 mt-6">Our support team aims to respond to all inquiries within 24-48 business hours. Thank you for being part of the WSM Live community!</p>
     </div>
   </div>
 
@@ -173,71 +175,7 @@ import Layout from "../layouts/Layout.astro";
     } else {
       initLegalTabs();
     }
+
+   
   </script>
-
-  <!-- premium access checkout -->
-<div class="mt-8 border border-blue-500/30 bg-[#090d14] rounded-xl p-6 max-w-md mx-auto font-mono text-center shadow-2xl">
-  <div class="text-blue-400 font-bold uppercase tracking-widest text-xs mb-1">WSM Live Ecosystem Pass</div>
-  <h2 class="text-lg font-bold text-gray-100 mb-2">Unlock Automated Breakout Pro</h2>
-  <p class="text-xs text-gray-400 mb-6 leading-relaxed">
-    Get instant access to real-time support/resistance horizons and trend confluence baselines directly on your charts.
-  </p>
-
-  <div class="text-2xl font-bold text-emerald-400 mb-6">
-    ₹995 <span class="text-xs text-gray-500 font-normal">/ monthly access</span>
-  </div>
-
-  <button 
-    id="wsm-checkout-trigger" 
-    class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-lg shadow-blue-950/50"
-  >
-    Authorize Monthly Subscription
-  </button>
-</div>
-
-<!-- SECURE LOCAL GATEWAY INTEGRATION ENGINE -->
-<script is:inline src="https://razorpay.com"></script>
-<script is:inline>
-  const checkoutButton = document.getElementById("wsm-checkout-trigger");
-  
-  if (checkoutButton) {
-    checkoutButton.addEventListener("click", (e) => {
-      e.preventDefault();
-      
-      const gatewayConfiguration = {
-        "key": "rzp_live_YOUR_KEY_HERE", // Drop your live account key part from Razorpay dashboard settings
-        "amount": "99500",               // ₹995 calculated via sub-paise integer formats
-        "currency": "INR",
-        "name": "WSM Live Terminal",
-        "description": "Premium Automated Indicator Access Pass",
-        "image": "/favicon.svg",
-        
-        // Automated local database handler running right in your client instance
-        "handler": function (paymentResponse) {
-          if (paymentResponse.razorpay_payment_id) {
-            // Calculate automated validation expiration window (30 days outward window)
-            const membershipDuration = 30 * 24 * 60 * 60 * 1000;
-            const validUntilTimestamp = Date.now() + membershipDuration;
-
-            // Secure session properties saved instantly inside visitor cache memory parameters
-            localStorage.setItem("wsm_auth_token", paymentResponse.razorpay_payment_id);
-            localStorage.setItem("wsm_subscription_expiry", validUntilTimestamp.toString());
-
-            // Instantly direct subscriber to the premium dashboard page
-            window.location.href = "/premium-terminal";
-          }
-        },
-        "prefill": {
-          "name": "WSM Subscriber",
-          "email": "subscriber@wsmlive.com"
-        },
-        "theme": { "color": "#2563EB" }
-      };
-
-      const razorpayInstance = new window.Razorpay(gatewayConfiguration);
-      razorpayInstance.open();
-    });
-  }
-</script>
-
 </Layout>

@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+/* Constrain TradingView single-quote & small-quote iframes globally so they match our compact price rows */
+.tv-price-holder iframe {
+	height: 36px !important;
+	min-height: 36px !important;
+	max-height: 40px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+}
+
+.tv-price-holder {
+	line-height: 36px !important;
+	overflow: hidden;
+}
+
+/* Ensure single-quote widget inner container doesn't push layout */
+.tv-price-holder .tv-single-quote-widget, .tv-price-holder .tv-single-ticker-widget {
+	height: 36px !important;
+}

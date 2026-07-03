@@ -12,17 +12,34 @@ const {
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 
-const isCryptoActive = currentPath === '/crypto';
+
 const isBlogActive = currentPath === '/blog';
 const isLegalActive = currentPath === '/legal';
 
 
 const navItems = [
-  { href: '/crypto', label: 'Crypto Terminal', active: isCryptoActive },
-  { href: '/blog', label: 'Analysis & Blog', active: isBlogActive },
-  { href: '/premium-terminal', label: '⭐ Premium Breakout', active: currentPath === '/premium-terminal' }, // 👈 Added smoothly here
-  { href: '/legal', label: 'Legal & Support', active: isLegalActive },
+  { 
+    href: '/live-terminal', 
+    label: 'Live Terminal', 
+    // Upward Trending Real-time Institutional Chart Vector Icon
+    iconHTML: `<svg class="w-4 h-4 text-blue-500 inline-block mr-1.5 align-middle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>`,
+    active: currentPath === '/live-terminal' 
+  },
+  { 
+    href: '/blog', 
+    label: 'Analysis & Blog', 
+    iconHTML: `<svg class="w-4 h-4 text-gray-400 inline-block mr-1.5 align-middle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>`,
+    active: isBlogActive 
+  },
+  { 
+    href: '/legal', 
+    label: 'Legal & Support', 
+    iconHTML: `<svg class="w-4 h-4 text-gray-400 inline-block mr-1.5 align-middle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>`,
+    active: isLegalActive 
+  },
 ];
+
+
 
 ---
 
@@ -60,19 +77,22 @@ const navItems = [
           </span>
         </div>
 
-        <nav class="flex flex-wrap overflow-x-auto whitespace-nowrap gap-2 text-sm font-medium -mx-4 px-4 md:mx-0 md:px-0 w-full md:w-auto" aria-label="Main Navigation">
-          {navItems.map((item) => (
-            <a
-              href={item.href}
-              aria-current={item.active ? 'page' : undefined}
-              class={`inline-flex shrink-0 no-underline px-3 py-1.5 rounded-full ${item.active
-                ? 'text-gray-200 bg-gray-800 border border-gray-700'
-                : 'text-gray-400 hover:text-gray-200'}`}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+<nav class="flex space-x-4">
+  {navItems.map((item) => (
+    <a 
+      href={item.href} 
+      class={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+        item.active ? 'text-white bg-slate-800' : 'text-slate-300 hover:text-white hover:bg-slate-700'
+      }`}
+    >
+      <!-- Inject Vector Markup Safely -->
+      <span set:html={item.iconHTML} />
+      <span>{item.label}</span>
+    </a>
+  ))}
+</nav>
+
+   
       </div>
     </header>
 
