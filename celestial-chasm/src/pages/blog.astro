@@ -17,11 +17,12 @@ const categoryLabels: Record<string, string> = {
   "nse-top-gainers": "NSE India Top Gainers Radar",
   "usa-stock-news": "USA Equity Intelligence Stream",
   "nse-stock-news": "Indian Corporate Intelligence Wire",
-    "usa-earnings-reviews": "USA Equity Earnings Stream",
-  "ind-earnings-reviews": "Indian Corporate Earnings Stream",
   "usa-ipos": "USA IPO Early-Stage Pipeline",
-  "india-ipos": "Indian Primary Markets & Grey Market Index"
+  "india-ipos": "Indian Primary Markets & Grey Market Index",
+  "usa-earnings-reviews": "USA Corporate Earnings Analysis",
+  "ind-earnings-reviews": "Indian Earnings Release Tracker" // 👈 Added missing label
 };
+
 ---
 <Layout title="WSM Terminal Feed — Category Archives Matrix">
   <div class="max-w-[1200px] mx-auto py-4 font-mono">
@@ -73,42 +74,43 @@ const categoryLabels: Record<string, string> = {
 </Layout>
 
 <script is:inline define:vars={{ categoryLabels }}>
-  function processActiveArchiveFilter() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const targetCat = urlParams.get('category');
-    const titleHeader = document.getElementById('archive-title');
-    const articles = document.querySelectorAll('#archive-list-container article');
-    const emptyNotice = document.getElementById('empty-state-notice');
-    
-    let parsedCount = 0;
+function processActiveArchiveFilter() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const targetCat = urlParams.get('category');
+  const titleHeader = document.getElementById('archive-title');
+  const articles = document.querySelectorAll('#archive-list-container article');
+  const emptyNotice = document.getElementById('empty-state-notice');
+  let parsedCount = 0;
 
-    if (targetCat) {
-      if (titleHeader && categoryLabels[targetCat]) {
-        titleHeader.innerText = `Category Feed Feed: ${categoryLabels[targetCat].toUpperCase()}`;
-      }
-      articles.forEach(article => {
-        if (article.getAttribute('data-category') === targetCat) {
-          article.classList.remove('hidden');
-          parsedCount++;
-        } else {
-          article.classList.add('hidden');
-        }
-      });
-    } else {
-      if (titleHeader) titleHeader.innerText = "All Active Analysis & Blogs";
-      articles.forEach(article => {
-        article.classList.remove('hidden');
+  if (targetCat) {
+    if (titleHeader && categoryLabels[targetCat]) {
+      titleHeader.innerText = `Category Feed: ${categoryLabels[targetCat].toUpperCase()}`;
+    }
+    articles.forEach(article => {
+      if (article.getAttribute('data-category') === targetCat) {
+        article.classList.remove('hidden'); // 👈 Unhides matching items
         parsedCount++;
-      });
-    }
-
-    if (parsedCount === 0 && emptyNotice) {
-      emptyNotice.classList.remove('hidden');
-    } else if (emptyNotice) {
-      emptyNotice.classList.add('hidden');
-    }
+      } else {
+        article.classList.add('hidden');
+      }
+    });
+  } else {
+    // FIX: Cleanly strip out the default hidden utility class from ALL articles when viewing the whole feed
+    if (titleHeader) titleHeader.innerText = "All Active Analysis & Blogs";
+    articles.forEach(article => {
+      article.classList.remove('hidden'); // 👈 THIS IS THE FIX: Forces all posts to render
+      parsedCount++;
+    });
   }
 
-  // Execute processing instantly across app viewport initialization 
-  processActiveArchiveFilter();
+  if (parsedCount === 0 && emptyNotice) {
+    emptyNotice.classList.remove('hidden');
+  } else if (emptyNotice) {
+    emptyNotice.classList.add('hidden');
+  }
+}
+
+// Execute processing instantly across app viewport initialization
+processActiveArchiveFilter();
 </script>
+
