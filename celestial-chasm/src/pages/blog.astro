@@ -1,5 +1,4 @@
 ---
-// FILE: \src\pages\blog.astro
 import Layout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 
@@ -11,7 +10,6 @@ const mappedPosts = sortedPosts.map(post => ({
   slug: post.slug || post.id.replace(/\.[^/.]+$/, "")
 }));
 
-// Setup client route mapping labels
 const categoryLabels: Record<string, string> = {
   "usa-top-gainers": "USA Market Top Gainers Radar",
   "nse-top-gainers": "NSE India Top Gainers Radar",
@@ -20,13 +18,11 @@ const categoryLabels: Record<string, string> = {
   "usa-ipos": "USA IPO Early-Stage Pipeline",
   "india-ipos": "Indian Primary Markets & Grey Market Index",
   "usa-earnings-reviews": "USA Corporate Earnings Analysis",
-  "ind-earnings-reviews": "Indian Earnings Release Tracker" // 👈 Added missing label
+  "ind-earnings-reviews": "Indian Earnings Release Tracker"
 };
-
 ---
 <Layout title="WSM Terminal Feed — Category Archives Matrix">
   <div class="max-w-[1200px] mx-auto py-4 font-mono">
-    <!-- Active Route Header Box -->
     <div class="border border-gray-800 bg-[#070a0f] rounded-xl p-6 mb-8 shadow-xl">
       <div class="flex items-center gap-3 mb-2">
         <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
@@ -39,15 +35,9 @@ const categoryLabels: Record<string, string> = {
       </p>
     </div>
 
-    <!-- Feed Container List layout -->
     <div class="space-y-4" id="archive-list-container">
       {mappedPosts.map((post) => (
-       <article
-          class="border border-gray-800/80 bg-[#0c1017] rounded-xl p-5 hover:border-blue-500/40 transition-all duration-200 shadow-md"
-          data-category={post.data.category}
-        >
-
-
+        <article class="border border-gray-800/80 bg-[#0c1017] rounded-xl p-5 hover:border-blue-500/40 transition-all duration-200 shadow-md" data-category={post.data.category}>
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-500 mb-2">
             <span class="bg-gray-900 text-gray-400 border border-gray-800 px-2 py-0.5 rounded uppercase font-bold tracking-wide">
               {categoryLabels[post.data.category] || post.data.category}
@@ -67,52 +57,48 @@ const categoryLabels: Record<string, string> = {
         </article>
       ))}
 
-      <!-- Zero Result Fallback Block Box -->
       <div id="empty-state-notice" class="hidden text-center border border-dashed border-gray-800 rounded-xl py-12">
         <span class="text-xs text-gray-500 uppercase tracking-widest font-bold">Zero records returned for query parameter matrix</span>
       </div>
     </div>
   </div>
 </Layout>
-
 <script is:inline define:vars={{ categoryLabels }}>
-function processActiveArchiveFilter() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const targetCat = urlParams.get('category');
-  const titleHeader = document.getElementById('archive-title');
-  const articles = document.querySelectorAll('#archive-list-container article');
-  const emptyNotice = document.getElementById('empty-state-notice');
-  let parsedCount = 0;
+  function processActiveArchiveFilter() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const targetCat = urlParams.get('category');
+    const titleHeader = document.getElementById('archive-title');
+    const articles = document.querySelectorAll('#archive-list-container article');
+    const emptyNotice = document.getElementById('empty-state-notice');
+    let parsedCount = 0;
 
-  if (targetCat) {
-    if (titleHeader && categoryLabels[targetCat]) {
-      titleHeader.innerText = `Category Feed: ${categoryLabels[targetCat].toUpperCase()}`;
-    }
-    articles.forEach(article => {
-      if (article.getAttribute('data-category') === targetCat) {
-        article.classList.remove('hidden'); // 👈 Unhides matching items
-        parsedCount++;
-      } else {
-        article.classList.add('hidden');
+    if (targetCat) {
+      if (titleHeader && categoryLabels[targetCat]) {
+        titleHeader.innerText = `Category Feed: ${categoryLabels[targetCat].toUpperCase()}`;
       }
-    });
-  } else {
-    // FIX: Cleanly strip out the default hidden utility class from ALL articles when viewing the whole feed
-    if (titleHeader) titleHeader.innerText = "All Active Analysis & Blogs";
-    articles.forEach(article => {
-      article.classList.remove('hidden'); // 👈 THIS IS THE FIX: Forces all posts to render
-      parsedCount++;
-    });
+      articles.forEach(article => {
+        if (article.getAttribute('data-category') === targetCat) {
+          article.classList.remove('hidden');
+          parsedCount++;
+        } else {
+          article.classList.add('hidden');
+        }
+      });
+    } else {
+      if (titleHeader) titleHeader.innerText = "All Active Analysis & Blogs";
+      articles.forEach(article => {
+        article.classList.remove('hidden');
+        parsedCount++;
+      });
+    }
+
+    if (parsedCount === 0 && emptyNotice) {
+      emptyNotice.classList.remove('hidden');
+    } else if (emptyNotice) {
+      emptyNotice.classList.add('hidden');
+    }
   }
 
-  if (parsedCount === 0 && emptyNotice) {
-    emptyNotice.classList.remove('hidden');
-  } else if (emptyNotice) {
-    emptyNotice.classList.add('hidden');
-  }
-}
-
-// Execute processing instantly across app viewport initialization
-processActiveArchiveFilter();
+  // Execute logic instantly on load configuration
+  processActiveArchiveFilter();
 </script>
-

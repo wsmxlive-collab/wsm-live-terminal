@@ -2,7 +2,7 @@
 title: "Top earnings comings this week tesla, apple"
 description: "Prepare trading desk margins for major balance sheet audits. Tech giants Apple and Tesla step to the plate with high-volatility revenue projections."
 pubDate: 2026-06-29
-category: "earnings-reviews"
+category: "usa-earnings-reviews"
 author: "WSM Terminal Admin"
 currentPrice: "Earnings Ticker"
 ---

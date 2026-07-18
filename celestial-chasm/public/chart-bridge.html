@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal Chart Bridge</title>
+  <style>
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background-color: #0c1017; overflow: hidden;
+    }
+    #tv-sandbox-container { width: 100%; height: 100%; }
+  </style>
+  <!-- Isolated script execution layer -->
+  <script type="text/javascript" src="https://tradingview.com"></script>
+</head>
+<body>
+  <div id="tv-sandbox-container"></div>
+  <script type="text/javascript">
+    function getQueryParameter(name) {
+      const match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+      return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+    }
+
+    const targetSymbol = getQueryParameter('symbol') || 'NASDAQ:AAPL';
+    const targetInterval = getQueryParameter('interval') || 'D';
+
+    if (typeof TradingView !== 'undefined') {
+      new TradingView.widget({
+        "width": "100%",
+        "height": "100%",
+        "symbol": targetSymbol,
+        "interval": targetInterval,
+        "timezone": "Etc/UTC",
+        "theme": "dark",
+        "style": "1",
+        "locale": "en",
+        "toolbar_bg": "#0c1017",
+        "enable_publishing": false,
+        "hide_side_toolbar": false,
+        "allow_symbol_change": true,
+        "container_id": "tv-sandbox-container"
+      });
+    }
+  </script>
+</body>
+</html>
