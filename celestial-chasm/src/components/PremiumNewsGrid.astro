@@ -18,204 +18,265 @@ interface Props {
 
 const { posts = [] } = Astro.props;
 
-// Categorize raw datasets into individual market arrays
-const usaGainers = posts.filter(p => p.data.category === 'usa-top-gainers').slice(0, 7);
-const nseGainers = posts.filter(p => p.data.category === 'nse-top-gainers').slice(0, 7);
-const usaNews = posts.filter(p => p.data.category === 'usa-stock-news').slice(0, 7);
-const nseNews = posts.filter(p => p.data.category === 'nse-stock-news').slice(0, 7);
-const usaEarnings = posts.filter(p => p.data.category === 'usa-earnings-reviews').slice(0, 7);
-const indEarnings = posts.filter(p => p.data.category === 'ind-earnings-reviews').slice(0, 7);
-const usaIpos = posts.filter(p => p.data.category === 'usa-ipos').slice(0, 7);
-const indiaIpos = posts.filter(p => p.data.category === 'india-ipos').slice(0, 7);
+// Categorize raw datasets into individual geographical matrix arrays natively
+const usaGainers = posts.filter(p => p.data.category === 'usa-top-gainers').slice(0, 5);
+const nseGainers = posts.filter(p => p.data.category === 'nse-top-gainers').slice(0, 5);
+const usaNews = posts.filter(p => p.data.category === 'usa-stock-news').slice(0, 5);
+const nseNews = posts.filter(p => p.data.category === 'nse-stock-news').slice(0, 5);
+const usaEarnings = posts.filter(p => p.data.category === 'usa-earnings-reviews').slice(0, 5);
+const indEarnings = posts.filter(p => p.data.category === 'ind-earnings-reviews').slice(0, 5);
+const usaIpos = posts.filter(p => p.data.category === 'usa-ipos').slice(0, 5);
+const indiaIpos = posts.filter(p => p.data.category === 'india-ipos').slice(0, 5);
 
-// Structural panels blueprint
+// SECTION 2: LEFT PANEL SECTIONS CONFIGURATION BLUEPRINT (US CORRIDOR)
+
 const leftPanelSections = [
   {
     key: "usa-top-gainers",
-    label: "USA MARKET TOP Gainers",
+    label: "USA Market Top Gainers",
     dataPool: usaGainers,
     showAllLink: "/blog?category=usa-top-gainers",
-    showAllText: "..show all usa market top gainer posts",
-    borderClass: "border-emerald-500/40 hover:border-emerald-500/80 hover:shadow-emerald-950/10",
-    bgGradient: "from-emerald-950/15 to-transparent",
-    textClass: "text-emerald-400 group-hover/card:text-emerald-300",
-    fallbackText: "The United States equities scanner is currently processing active session momentum. This radar monitors major gainers across the NYSE and NASDAQ, validating corporate breakouts and real-time volume fluctuations."
+    showAllText: "..SHOW ALL USA MARKET TOP GAINER POSTS",
+    borderClass: "border-emerald-500/20 shadow-[0_4px_30px_rgba(16,185,129,0.01)] hover:border-emerald-500/50",
+    textClass: "text-emerald-400 font-mono tracking-wider",
+    badgeClass: "text-emerald-400 bg-emerald-950/20 border-emerald-900/40",
+    glowClass: "from-emerald-950/10"
+  },
+  {
+    key: "usa-stock-news",
+    label: "USA Stock News & Policy Signals",
+    dataPool: usaNews,
+    showAllLink: "/blog?category=usa-stock-news",
+    showAllText: "..SHOW ALL USA STOCK NEWS DISPATCHES",
+    borderClass: "border-purple-500/20 shadow-[0_4px_30px_rgba(168,85,247,0.01)] hover:border-purple-500/50",
+    textClass: "text-purple-400 font-mono tracking-wider",
+    badgeClass: "text-purple-400 bg-purple-950/20 border-purple-900/40",
+    glowClass: "from-purple-950/10"
   },
   {
     key: "usa-earnings-reviews",
-    label: "Stock Earnings volatile movement +10 -10 % movements",
+    label: "Stock Earnings Volatile Movement (US)",
     dataPool: usaEarnings,
     showAllLink: "/blog?category=usa-earnings-reviews",
-    showAllText: "..show all usa stock earnings posts",
-    borderClass: "border-purple-500/40 hover:border-purple-500/80 hover:shadow-purple-950/10",
-    bgGradient: "from-purple-950/15 to-transparent",
-    textClass: "text-purple-400 group-hover/card:text-purple-300",
-    fallbackText: "Analyzing United States corporate quarterly results and regulatory filings. This stream reviews major margin revisions and subsequent options volatility exceeding institutional historical baseline averages."
+    showAllText: "..SHOW ALL USA BALANCESHEET CORES",
+    borderClass: "border-blue-500/20 shadow-[0_4px_30px_rgba(59,130,246,0.01)] hover:border-blue-500/50",
+    textClass: "text-blue-400 font-mono tracking-wider",
+    badgeClass: "text-blue-400 bg-blue-950/20 border-blue-900/40",
+    glowClass: "from-blue-950/10"
+  },
+  {
+    key: "usa-ipos",
+    label: "USA IPO Underwriting Pipelines",
+    dataPool: usaIpos,
+    showAllLink: "/blog?category=usa-ipos",
+    showAllText: "..SHOW ALL USA INITIAL FLOAT LOGS",
+    borderClass: "border-sky-500/20 shadow-[0_4px_30px_rgba(56,189,248,0.01)] hover:border-sky-500/50",
+    textClass: "text-sky-400 font-mono tracking-wider",
+    badgeClass: "text-sky-400 bg-sky-950/20 border-sky-900/40",
+    glowClass: "from-sky-950/10"
   }
 ];
+
+// SECTION 3: RIGHT PANEL SECTIONS CONFIGURATION BLUEPRINT (INDIA CORRIDOR)
+
 const rightPanelSections = [
   {
     key: "nse-top-gainers",
     label: "NSE India Top Gainers",
     dataPool: nseGainers,
     showAllLink: "/blog?category=nse-top-gainers",
-    showAllText: "..show all nse india top gainer posts",
-    borderClass: "border-teal-500/40 hover:border-teal-500/80 hover:shadow-teal-950/10",
-    bgGradient: "from-teal-950/15 to-transparent",
-    textClass: "text-teal-400 group-hover/card:text-teal-300",
-    fallbackText: "National Stock Exchange of India monitoring node. Scraping capital market breakouts, Nifty index heavyweights, and high-delivery equity transactions passing structural moving average thresholds."
+    showAllText: "..SHOW ALL NSE INDIA TOP GAINER POSTS",
+    borderClass: "border-teal-500/20 shadow-[0_4px_30px_rgba(20,184,166,0.01)] hover:border-teal-500/50",
+    textClass: "text-teal-400 font-mono tracking-wider",
+    badgeClass: "text-teal-400 bg-teal-950/20 border-teal-900/40",
+    glowClass: "from-teal-950/10"
+  },
+  {
+    key: "nse-stock-news",
+    label: "NSE India Stock News & Corporate Files",
+    dataPool: nseNews,
+    showAllLink: "/blog?category=nse-stock-news",
+    showAllText: "..SHOW ALL NSE INDIA NEWS ENTRIES",
+    borderClass: "border-amber-500/20 shadow-[0_4px_30px_rgba(245,158,11,0.01)] hover:border-amber-500/50",
+    textClass: "text-amber-400 font-mono tracking-wider",
+    badgeClass: "text-amber-400 bg-amber-950/30 border-amber-900/40",
+    glowClass: "from-amber-950/10"
   },
   {
     key: "ind-earnings-reviews",
-    label: "Stock Earnings volatile movement +10 -10 % movements",
+    label: "Stock Earnings Volatile Movement (INDIA)",
     dataPool: indEarnings,
     showAllLink: "/blog?category=ind-earnings-reviews",
-    showAllText: "..show all india stock earnings posts",
-    borderClass: "border-indigo-500/40 hover:border-indigo-500/80 hover:shadow-indigo-950/10",
-    bgGradient: "from-indigo-950/15 to-transparent",
-    textClass: "text-indigo-400 group-hover/card:text-indigo-300",
-    fallbackText: "Indian corporate earnings tracking gateway. Reviewing BSE and NSE audited performance statements, operating margins, dividend announcements, and fiscal guidance projections compiled via terminal feeds."
+    showAllText: "..SHOW ALL INDIA BALANCESHEET CORES",
+    borderClass: "border-indigo-500/20 shadow-[0_4px_30px_rgba(99,102,241,0.01)] hover:border-indigo-500/50",
+    textClass: "text-indigo-400 font-mono tracking-wider",
+    badgeClass: "text-indigo-400 bg-indigo-950/30 border-indigo-900/40",
+    glowClass: "from-indigo-950/10"
+  },
+  {
+    key: "india-ipos",
+    label: "India IPO DRHP & Listing Timelines",
+    dataPool: indiaIpos,
+    showAllLink: "/blog?category=india-ipos",
+    showAllText: "..SHOW ALL INDIA INITIAL FLOAT LOGS",
+    borderClass: "border-pink-500/20 shadow-[0_4px_30px_rgba(236,72,153,0.01)] hover:border-pink-500/50",
+    textClass: "text-pink-400 font-mono tracking-wider",
+    badgeClass: "text-pink-400 bg-pink-950/30 border-pink-900/40",
+    glowClass: "from-pink-950/10"
   }
 ];
 
 function formatDate(dateObj: Date) {
   return new Date(dateObj).toLocaleDateString("en-US", {
-    day: "numeric", month: "short", year: "2-digit"
+    day: "numeric", month: "short", year: "numeric"
   });
 }
 ---
-<div class="w-full bg-[#05080c] font-mono mt-8 text-[#8da2bb] text-xs antialiased selection:bg-blue-500/30 selection:text-blue-200">
-  <div class="w-full text-center border-y border-gray-800/60 bg-[#090f17] py-4 mb-8 shadow-inner relative overflow-hidden">
+<!-- SECTION 4: CONTAINER SHELL AND COMPLIANCE HEADER BANNER MODULE -->
+<div class="w-full bg-[#05080c] font-mono mt-4 text-[#8da2bb] text-xs antialiased px-2 sm:px-6">
+  
+  <!-- GLOWING TRANSITION SUB-HEADER CORE -->
+  <div class="w-full text-center border-y border-gray-900 bg-[#090f17] py-4 mb-10 shadow-lg relative overflow-hidden">
     <div class="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/5 to-transparent pointer-events-none"></div>
-    <h1 class="text-xs font-bold uppercase tracking-[0.15em] text-gray-200 relative z-10 flex items-center justify-center gap-2">
-      <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
-      Analysis and Blog Daily updates ( This week posts: 12, latest post date 29 june 2026)
+    <div class="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-gray-800 to-transparent"></div>
+    <h1 class="text-xs font-bold uppercase tracking-[0.18em] text-gray-200 relative z-10 flex items-center justify-center gap-2">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_8px_rgba(96,165,250,0.6)]"></span>
+      Analysis and Blog Daily Updates • Matrix Terminal Core Online
     </h1>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-10 px-2 sm:px-4 max-w-[1650px] mx-auto">
-    <!-- LEFT PANEL: US REGION MAPPER -->
-    <div class="space-y-6 lg:border-r lg:border-gray-900/50 lg:pr-6">
-      <div class="border-l-2 border-blue-500 bg-gradient-to-r from-blue-950/20 to-transparent px-3 py-2 rounded-r-md">
-        <h2 class="font-bold text-blue-400 uppercase tracking-[0.12em] text-[11px] flex items-center gap-2">
-          <span class="text-blue-500/70 font-sans">█</span> || LEFT PANEL: US MARKET
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12 max-w-[1650px] mx-auto">
+    <!-- LEFT PANEL DATA STREAM LOOP (UNITED STATES REGION TARGETS) -->
+    <div class="space-y-10 lg:border-r lg:border-gray-900/40 lg:pr-10">
+      <div class="border-l-[3px] border-blue-500 bg-gradient-to-r from-blue-950/20 to-transparent px-4 py-2.5 rounded-r-md shadow-sm">
+        <h2 class="font-bold text-blue-400 uppercase tracking-[0.15em] text-[11px] flex items-center gap-2">
+          <span class="text-blue-500 animate-pulse">■</span> || TERMINAL SUB-SYSTEM: US MARKET CHANNELS
         </h2>
       </div>
+
       {leftPanelSections.map((section) => (
-        <div class={`bg-[#090d14] border rounded-xl p-5 flex flex-col justify-between shadow-xl transition-all duration-300 bg-gradient-to-b ${section.bgGradient} ${section.borderClass} group/card`}>
+        <div class={`bg-gradient-to-b ${section.glowClass} to-[#070b11] border border-gray-900/60 rounded-xl p-5 sm:p-6 flex flex-col justify-between shadow-2xl transition-all duration-300 ${section.borderClass} group/card relative overflow-hidden`} key={section.key}>
           <div>
-            <div class="border-b border-gray-800/50 pb-3 mb-4 flex items-start justify-between gap-4">
-              <h3 class={`font-semibold uppercase text-sm sm:text-base tracking-wide leading-snug flex-1 transition-colors ${section.textClass}`}>
-                {section.label}
+            <div class="border-b border-gray-900/80 pb-3 mb-5 flex items-center justify-between gap-4">
+              <h3 class={`font-bold uppercase text-xs tracking-wider flex-1 flex items-center gap-2 ${section.textClass}`}>
+                <span class="opacity-40 select-none">▶</span> {section.label}
               </h3>
-              <span class="text-[9px] font-sans font-bold bg-gray-950 border border-gray-800 px-1.5 py-0.5 rounded text-gray-500 uppercase tracking-widest shrink-0 mt-1">
-                POOL: {section.dataPool.length}
+              <span class={`text-[9px] font-bold border px-2 py-0.5 rounded shadow-inner uppercase tracking-widest ${section.badgeClass}`}>
+                POOL_SIZE: {section.dataPool.length}
               </span>
             </div>
 
             {section.dataPool.length === 0 ? (
-              <div class="py-6 px-4 text-left text-gray-400 border border-dashed border-gray-800/60 rounded-xl text-[11px] leading-relaxed font-sans">
-                <p class="font-mono text-gray-600 mb-2 font-bold uppercase tracking-wider">• STANDBY: DATA INDEXING ACTIVE •</p>
+              <div class="py-6 px-5 text-left text-gray-400 border border-dashed border-gray-900 rounded-xl text-[11px] leading-relaxed font-sans bg-gray-950/20">
+                <p class="font-mono text-gray-600 mb-2 font-bold uppercase tracking-widest text-[10px] flex items-center gap-1.5">
+                  <span class="w-1 h-1 rounded-full bg-gray-700 animate-ping"></span> Standby: Ingestion Active
+                </p>
                 {section.fallbackText}
               </div>
             ) : (
-              <div class="divide-y divide-gray-900/40 space-y-4">
+              <div class="divide-y divide-gray-900/50 space-y-4">
                 {section.dataPool.map((post) => (
-                  <article class="group pt-4 first:pt-0 pb-1">
+                  <article class="group/item pt-4 first:pt-0 pb-1" key={post.slug}>
                     <div class="flex items-start justify-between gap-4">
-                      <h4 class="text-xs font-bold text-gray-200 group-hover:text-gray-100 transition-colors leading-relaxed flex-1 tracking-tight">
-                        <a href={`/blog/${post.slug}`} class="no-underline text-current flex items-start gap-1.5">
-                          <span class="opacity-60 select-none shrink-0">•</span>
+                      <h4 class="text-xs font-bold text-gray-200 group-hover/item:text-blue-400 transition-colors leading-relaxed flex-1 tracking-tight">
+                        <a href={`/blog/${post.slug}`} class="no-underline text-current flex items-start gap-2">
+                          <span class="text-gray-700 select-none shrink-0 group-hover/item:text-blue-500 transition-colors">↳</span>
                           <span>{post.data.title}</span>
                         </a>
                       </h4>
-                      <span class="text-[10px] font-medium text-gray-500 group-hover:text-gray-400 transition-colors shrink-0 pt-0.5 whitespace-nowrap bg-gray-950/60 border border-gray-800/30 px-1.5 py-0.5 rounded font-sans">
+                      <span class="text-[9px] font-medium text-gray-500 group-hover/item:text-gray-400 transition-colors shrink-0 pt-0.5 whitespace-nowrap bg-[#04070d] border border-gray-900 px-2 py-0.5 rounded font-mono shadow-inner">
                         {formatDate(post.data.pubDate)}
                       </span>
                     </div>
                     {post.data.description && (
-                      <p class="text-[11px] text-[#78879c] mt-2 pl-4 font-sans leading-relaxed tracking-normal max-w-3xl border-l border-gray-800/40 ml-1.5">
-                        {post.data.description}
-                        <a href={`/blog/${post.slug}`} class="inline-block text-[10px] font-mono font-bold ml-2 no-underline hover:underline transition-colors whitespace-nowrap opacity-80 hover:opacity-100">
-                          ..click to view full blog post
-                        </a>
-                      </p>
+                      <div class="mt-2.5 pl-4 border-l border-gray-900 ml-2">
+                        <p class="text-[11px] text-[#748599] leading-relaxed font-sans font-medium">{post.data.description}</p>
+                        <div class="mt-2 flex items-center justify-between text-[9px] text-gray-600 font-mono uppercase tracking-wider">
+                          <span>BY: {post.data.author || "WSM CORE"} • MATRIX SECURE</span>
+                          <a href={`/blog/${post.slug}`} class="text-blue-400/80 hover:text-blue-400 font-bold hover:underline transition-colors lowercase font-mono">..read manual »</a>
+                        </div>
+                      </div>
                     )}
                   </article>
                 ))}
               </div>
             )}
           </div>
-          <div class="pt-3 border-t border-gray-900/60 mt-5 flex justify-end">
-            <a href={section.showAllLink} class="text-[10px] font-bold opacity-80 hover:opacity-100 uppercase tracking-wider no-underline hover:underline transition-colors flex items-center gap-1">
-              <span>{section.showAllText}</span>
-              <span class="font-sans text-xs">→</span>
+          <div class="pt-4 mt-5 border-t border-gray-900/60 flex justify-between items-center group/btn">
+            <a href={section.showAllLink} class="text-[10px] text-gray-500 hover:text-blue-400 font-bold tracking-wider transition-colors">
+              {section.showAllText}
             </a>
+            <span class="text-gray-700 group-hover/btn:text-blue-400 group-hover/btn:translate-x-0.5 transition-all duration-200">»</span>
           </div>
         </div>
       ))}
     </div>
-    <!-- RIGHT PANEL: INDIA REGION MAPPER -->
-    <div class="space-y-6">
-      <div class="border-l-2 border-orange-500 bg-gradient-to-r from-orange-950/20 to-transparent px-3 py-2 rounded-r-md">
-        <h2 class="font-bold text-orange-400 uppercase tracking-[0.12em] text-[11px] flex items-center gap-2">
-          <span class="text-orange-500/70 font-sans">█</span> || RIGHT PANEL: DYNAMIC INDIA
+
+    <!-- RIGHT PANEL DATA STREAM LOOP (INDIA REGION TARGETS) -->
+    <div class="space-y-10 lg:pl-10">
+      <div class="border-l-[3px] border-orange-500 bg-gradient-to-r from-orange-950/20 to-transparent px-4 py-2.5 rounded-r-md shadow-sm">
+        <h2 class="font-bold text-orange-400 uppercase tracking-[0.15em] text-[11px] flex items-center gap-2">
+          <span class="text-orange-500 animate-pulse">■</span> || TERMINAL SUB-SYSTEM: DYNAMIC INDIA HUBS
         </h2>
       </div>
 
       {rightPanelSections.map((section) => (
-        <div class={`bg-[#090d14] border rounded-xl p-5 flex flex-col justify-between shadow-xl transition-all duration-300 bg-gradient-to-b ${section.bgGradient} ${section.borderClass} group/card`}>
+        <div class={`bg-gradient-to-b ${section.glowClass} to-[#070b11] border border-gray-900/60 rounded-xl p-5 sm:p-6 flex flex-col justify-between shadow-2xl transition-all duration-300 ${section.borderClass} group/card relative overflow-hidden`} key={section.key}>
           <div>
-            <div class="border-b border-gray-800/50 pb-3 mb-4 flex items-start justify-between gap-4">
-              <h3 class={`font-semibold uppercase text-sm sm:text-base tracking-wide leading-snug flex-1 transition-colors ${section.textClass}`}>
-                {section.label}
+            <div class="border-b border-gray-900/80 pb-3 mb-5 flex items-center justify-between gap-4">
+              <h3 class={`font-bold uppercase text-xs tracking-wider flex-1 flex items-center gap-2 ${section.textClass}`}>
+                <span class="opacity-40 select-none">▶</span> {section.label}
               </h3>
-              <span class="text-[9px] font-sans font-bold bg-gray-950 border border-gray-800 px-1.5 py-0.5 rounded text-gray-500 uppercase tracking-widest shrink-0 mt-1">
-                POOL: {section.dataPool.length}
+              <span class={`text-[9px] font-bold border px-2 py-0.5 rounded shadow-inner uppercase tracking-widest ${section.badgeClass}`}>
+                POOL_SIZE: {section.dataPool.length}
               </span>
             </div>
 
             {section.dataPool.length === 0 ? (
-              <div class="py-6 px-4 text-left text-gray-400 border border-dashed border-gray-800/60 rounded-xl text-[11px] leading-relaxed font-sans">
-                <p class="font-mono text-gray-600 mb-2 font-bold uppercase tracking-wider">• STANDBY: STREAMING PROTOCOLS ONLINE •</p>
+              <div class="py-6 px-5 text-left text-gray-400 border border-dashed border-gray-900 rounded-xl text-[11px] leading-relaxed font-sans bg-gray-950/20">
+                <p class="font-mono text-gray-600 mb-2 font-bold uppercase tracking-widest text-[10px] flex items-center gap-1.5">
+                  <span class="w-1 h-1 rounded-full bg-gray-700 animate-ping"></span> Standby: Ingestion Active
+                </p>
                 {section.fallbackText}
               </div>
             ) : (
               <div class="divide-y divide-gray-900/40 space-y-4">
                 {section.dataPool.map((post) => (
-                  <article class="group pt-4 first:pt-0 pb-1">
+                  <article class="group/item pt-4 first:pt-0 pb-1" key={post.slug}>
                     <div class="flex items-start justify-between gap-4">
-                      <h4 class="text-xs font-bold text-gray-200 group-hover:text-gray-100 transition-colors leading-relaxed flex-1 tracking-tight">
-                        <a href={`/blog/${post.slug}`} class="no-underline text-current flex items-start gap-1.5">
-                          <span class="opacity-60 select-none shrink-0">•</span>
+                      <h4 class="text-xs font-bold text-gray-200 group-hover/item:text-orange-400 transition-colors leading-relaxed flex-1 tracking-tight">
+                        <a href={`/blog/${post.slug}`} class="no-underline text-current flex items-start gap-2">
+                          <span class="text-gray-600 select-none shrink-0 group-hover/item:text-orange-500 transition-colors">↳</span>
                           <span>{post.data.title}</span>
                         </a>
                       </h4>
-                      <span class="text-[10px] font-medium text-gray-500 group-hover:text-gray-400 transition-colors shrink-0 pt-0.5 whitespace-nowrap bg-gray-900/50 border border-gray-800/20 px-1.5 py-0.5 rounded font-sans">
+                      <span class="text-[9px] font-medium text-gray-500 group-hover/item:text-gray-400 transition-colors shrink-0 pt-0.5 whitespace-nowrap bg-[#04070d] border border-gray-900 px-2 py-0.5 rounded font-mono shadow-inner">
                         {formatDate(post.data.pubDate)}
                       </span>
                     </div>
                     {post.data.description && (
-                      <p class="text-[11px] text-[#78879c] mt-2 pl-4 font-sans leading-relaxed tracking-normal max-w-3xl border-l border-gray-800/40 ml-1.5">
-                        {post.data.description}
-                        <a href={`/blog/${post.slug}`} class="inline-block text-[10px] font-mono font-bold ml-2 no-underline hover:underline transition-colors whitespace-nowrap opacity-80 hover:opacity-100">
-                          ..click to view full blog post
-                        </a>
-                      </p>
+                      <div class="mt-2.5 pl-4 border-l border-gray-900 ml-2">
+                        <p class="text-[11px] text-[#748599] leading-relaxed font-sans font-medium">{post.data.description}</p>
+                        <div class="mt-2 flex items-center justify-between text-[9px] text-gray-600 font-mono uppercase tracking-wider">
+                          <span>BY: {post.data.author || "WSM CORE"} • MATRIX SECURE</span>
+                          <a href={`/blog/${post.slug}`} class="text-orange-400/80 hover:text-orange-400 font-bold hover:underline transition-colors lowercase font-mono">..read manual »</a>
+                        </div>
+                      </div>
                     )}
                   </article>
                 ))}
               </div>
             )}
           </div>
-          <div class="pt-3 border-t border-gray-900/60 mt-5 flex justify-end">
-            <a href={section.showAllLink} class="text-[10px] font-bold opacity-80 hover:opacity-100 uppercase tracking-wider no-underline hover:underline transition-colors flex items-center gap-1">
-              <span>{section.showAllText}</span>
-              <span class="font-sans text-xs">→</span>
+          <div class="pt-4 mt-5 border-t border-gray-900/60 flex justify-between items-center group/btn">
+            <a href={section.showAllLink} class="text-[10px] text-gray-500 hover:text-orange-400 font-bold tracking-wider transition-colors">
+              {section.showAllText}
             </a>
+            <span class="text-gray-700 group-hover/btn:text-orange-400 group-hover/btn:translate-x-0.5 transition-all duration-200">»</span>
           </div>
         </div>
       ))}
     </div>
+
   </div>
 </div>

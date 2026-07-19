@@ -33,50 +33,6 @@ const affiliateChartId = "B0eRLjZ7";
 const topUsaStocks = ['G', 'MSFT', 'SPCX', 'APL', 'AMZN', 'TSL', 'NVDA'];
 ---
 
-<!-- FRONTMATTER PIPELINE SCALING EXTRACTION TOOL ANURAG->
-<div class="w-full mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 font-mono">
-  {['usa-top-gainers', 'nse-top-gainers'].map((catField) => {
-    const isUS = catField === 'usa-top-gainers';
-    const postFeed = mappedPosts.filter(p => p.data.category === catField).slice(0, 3);
-    
-    return (
-      <div class="bg-gray-950 border border-gray-800/60 p-4 rounded-xl flex flex-col justify-between">
-        <div>
-          <div class="border-b border-gray-900 pb-2 mb-3 flex justify-between items-center">
-            <span class={isUS ? "text-blue-400 font-bold text-xs" : "text-orange-400 font-bold text-xs"}>
-              {isUS ? "USA MARKET HUB" : "NSE INDIA TERMINAL"}
-            </span>
-            <span class="text-[10px] text-gray-500">({postFeed.length} Live Items)</span>
-          </div>
-          
-          {postFeed.length === 0 ? (
-            <div class="text-center py-6 text-gray-600 text-[11px]">
-              Waiting for runtime markdown ingestion matrix...
-            </div>
-          ) : (
-            postFeed.map((post) => (
-              <div class="py-2 border-b border-gray-900/40 last:border-none">
-                <h4 class="text-xs text-gray-200 hover:text-blue-400 transition-colors">
-                  <a href={`/blog/${post.slug}`}>{post.data.title}</a>
-                </h4>
-                <div class="text-[10px] text-gray-500 mt-1">
-                  {new Date(post.data.pubDate).toLocaleDateString("en-US")} .. 
-                  <a href={`/blog/${post.slug}`} class="text-blue-400 font-bold hover:underline ml-1">show more</a>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-        <div class="pt-3 mt-4 border-t border-gray-900">
-          <a href={`/blog?category=${catField}`} class="text-[10px] text-gray-400 hover:text-blue-400 flex justify-between">
-            <span>(...show all posts)</span>
-            <span>»</span>
-          </a>
-        </div>
-      </div>
-    );
-  })}
-</div>
 <!-- FRONTMATTER PIPELINE SCALING EXTRACTION TOOL -->
 
 <Layout title="WSM Live — Ultimate Multi-Grid Trading Terminal">
@@ -860,7 +816,14 @@ const topUsaStocks = ['G', 'MSFT', 'SPCX', 'APL', 'AMZN', 'TSL', 'NVDA'];
     })();
   });
 
-  // Dynamic Interactive Chart Overlay Injection Engine
+    // Dynamic Interactive Chart Overlay Injection Engine
+    // --- PASTE THIS COMPLETELY FREE MATH ENGINE OVER YOUR OLD EMBED LOOP ---
+    // Dynamic Interactive Chart Overlay Injection Engine
+    // --- DROP-IN WSM LIGHTWEIGHT CHARTS MATH ENGINE ---
+   // --- DROP-IN WSM LIGHTWEIGHT CHARTS MATH ENGINE ---
+    // --- PRODUCTION WSM TECHNICAL TERMINAL LAYOUT WIDGET ---
+    // --- NATIVE CLIENT-SIDE WSM CORE ENGINE LOOP ---
+    // --- FINAL BEYOND BYPASS WSM TECHNICAL CHART CORE ENGINE ---
   document.addEventListener('click', (e) => {
     const triggerBtn = e.target.closest('.live-chart-trigger');
     if (!triggerBtn) return;
@@ -884,19 +847,16 @@ const topUsaStocks = ['G', 'MSFT', 'SPCX', 'APL', 'AMZN', 'TSL', 'NVDA'];
         parentBox.classList.add('border-emerald-500/50', 'bg-emerald-950/20');
       }
 
-      if (viewPane.children.length === 0 && window.TradingView) {
-        new window.TradingView.widget({
-          "autosize": true,
-          "symbol": embeddedAssetSymbol,
-          "interval": "D",
-          "timezone": "Etc/UTC",
-          "theme": "dark",
-          "style": "1",
-          "locale": "en",
-          "enable_publishing": false,
-          "hide_top_toolbar": false,
-          "container_id": targetContainerId
-        });
+      // 1. Core Script Injection Engine Layer Check
+      if (!window.TradingView) {
+        const coreTvScript = document.createElement('script');
+        coreTvScript.src = 'https://tradingview.com';
+        coreTvScript.type = 'text/javascript';
+        coreTvScript.async = true;
+        coreTvScript.onload = () => initializeWsmWidget(targetContainerId, embeddedAssetSymbol);
+        document.head.appendChild(coreTvScript);
+      } else {
+        initializeWsmWidget(targetContainerId, embeddedAssetSymbol);
       }
     } else {
       viewPane.classList.add('hidden');
@@ -910,4 +870,41 @@ const topUsaStocks = ['G', 'MSFT', 'SPCX', 'APL', 'AMZN', 'TSL', 'NVDA'];
       }
     }
   });
-</script>
+
+  // 2. Automated Free Indicator Pipeline Injection Framework
+  function initializeWsmWidget(containerId, assetSymbol) {
+    const pane = document.getElementById(containerId);
+    if (!pane || pane.children.length > 0) return;
+
+    new window.TradingView.widget({
+      "autosize": true,
+      "symbol": assetSymbol,
+      "interval": "15",
+      "timezone": "Etc/UTC",
+      "theme": "dark",
+      "style": "1",
+      "locale": "en",
+      "container_id": containerId,
+      "hide_side_toolbar": false,
+      "allow_symbol_change": true,
+      "hide_top_toolbar": false,
+      "enable_publishing": false,
+      
+      // --- DIRECT PIPELINE INJECTION FOR PIVOTS & MOVING AVERAGE ---
+      "studies": [
+        "MASimple@tv-basicstudies",          // Replicates your exact Line 61: ta.sma
+        "PivotPointsStandard@tv-basicstudies" // Replicates your exact Lines 19-20 Pivot Breakout lines
+      ],
+      "studies_overrides": {
+        // Enforces your exact 50-length simple moving average layout properties
+        "moving average.length": 50,
+        "moving average.plots.0.color": "#2196f3", 
+        "moving average.plots.0.linewidth": 2,
+        
+        // Enforces your exact 20-lookback period breakout ranges
+        "pivot points standard.type": "Traditional",
+        "pivot points standard.timeframe": "Daily",
+        "pivot points standard.levels count": 10
+      }
+    });
+  }

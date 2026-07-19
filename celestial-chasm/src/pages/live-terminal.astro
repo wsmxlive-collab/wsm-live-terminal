@@ -575,17 +575,36 @@ import Comments from "../components/Comments.astro";
 
           whenTradingViewReady(() => {
             if (embeddedSymbol && canvasIdentifier && hiddenCanvas.children.length === 0) {
-              new window.TradingView.widget({
+              // --- FIXED: SANDBOX NAMESPACE OVERRIDES TO PRESERVE LIVE PRICES ---
+              window.WsmTerminalInstance = window.WsmTerminalInstance || {};
+              window.WsmTerminalInstance[canvasIdentifier] = new window.TradingView.widget({
                 width: "100%",
                 height: "100%",
                 symbol: embeddedSymbol,
-                interval: "D",
+                interval: "15", // Changed to 15m to match your indicator strategy
                 timezone: "Etc/UTC",
                 theme: "dark",
                 style: "1",
                 locale: "en",
                 container_id: canvasIdentifier,
-                aff_id: "167679"
+                hide_side_toolbar: false,
+                allow_symbol_change: true,
+                hide_top_toolbar: false,
+                enable_publishing: false,
+                
+                // --- INJECTS FREE INDICATORS STREAMS GLOBALLY ---
+                studies: [
+                  "MASimple@tv-basicstudies",          // L61: ta.sma
+                  "PivotPointsStandard@tv-basicstudies" // L19-20: Pivot Breakouts
+                ],
+                studies_overrides: {
+                  "moving average.length": 50,
+                  "moving average.plots.0.color": "#2196f3", 
+                  "moving average.plots.0.linewidth": 2,
+                  "pivot points standard.type": "Traditional",
+                  "pivot points standard.timeframe": "Daily",
+                  "pivot points standard.levels count": 10
+                }
               });
             }
           });
@@ -593,6 +612,12 @@ import Comments from "../components/Comments.astro";
           hiddenCanvas.classList.remove('active-expanded');
           hiddenCanvas.classList.add('hidden');
           hiddenCanvas.innerHTML = '';
+          
+          // Cleanup instance arrays cleanly from memory
+          if(window.WsmTerminalInstance && window.WsmTerminalInstance[canvasIdentifier]) {
+             delete window.WsmTerminalInstance[canvasIdentifier];
+          }
+
           toggleButton.className = "chart-toggle-btn p-1.5 rounded border border-blue-500/30 bg-blue-950/40 text-blue-400 hover:bg-blue-600 hover:text-white transition-all cursor-pointer flex-shrink-0";
         }
       });
@@ -607,7 +632,6 @@ import Comments from "../components/Comments.astro";
           const symbol = el.getAttribute('data-symbol');
           if (!symbol) return;
           
-          // Fixed Astro error here by escaping template literal parameters
           const res = await fetch("\/api\/price?symbol=" + encodeURIComponent(symbol));
           if (!res.ok) return;
           const j = await res.json();
