@@ -123,7 +123,7 @@ const leftTvConfig = JSON.stringify({
   hide_legend: false,
   save_image: false,
   allow_symbol_change: false,
-  studies: ["MASimple@tv-basicstudies"],
+  hide_volume: true, studies: ["MAExp@tv-basicstudies"],
 });
 
 const rightTvConfig = JSON.stringify({
@@ -139,7 +139,7 @@ const rightTvConfig = JSON.stringify({
   hide_legend: false,
   save_image: false,
   allow_symbol_change: false,
-  studies: ["MASimple@tv-basicstudies"],
+  hide_volume: true, studies: ["MAExp@tv-basicstudies"],
 });
 
 const tickerConfig = JSON.stringify({
@@ -650,75 +650,7 @@ const newsConfig = JSON.stringify({
     </main>
 
     <!-- BOTTOM DOCK: LIVE PRICE CARDS + COLOR-CODED SUPPLY & DEMAND ZONES -->
-    <footer class="bottom-dock">
-      <!-- LEFT ASSET ZONE CARD -->
-      <div class="zone-card">
-        <div class="price-row">
-          <span class="asset-tag">{leftLabel} ({leftAssetKey})</span>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="big-price mono" id="left-price">--</span>
-            <span class="pct-pill mono" id="left-pct">--%</span>
-          </div>
-        </div>
-
-        <div class="zones-grid mono">
-          <div class="zone-box supply">
-            <span class="zone-label">Upper Supply Zone (Resistance)</span>
-            <span class="zone-val" id="left-supply">-- — --</span>
-          </div>
-          <div class="zone-box demand">
-            <span class="zone-label">Lower Demand Zone (Support)</span>
-            <span class="zone-val" id="left-demand">-- — --</span>
-          </div>
-        </div>
-
-        <div class="zone-status">
-          <span>Intraday Range: <b class="mono" id="left-range">--</b></span>
-          <span class="status-highlight" id="left-note">Observing 5m price structure</span>
-        </div>
-      </div>
-
-      <!-- RIGHT ASSET ZONE CARD -->
-      <div class="zone-card">
-        <div class="price-row">
-          <span class="asset-tag">{rightLabel} ({rightAssetKey})</span>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="big-price mono" id="right-price">--</span>
-            <span class="pct-pill mono" id="right-pct">--%</span>
-          </div>
-        </div>
-
-        <div class="zones-grid mono">
-          <div class="zone-box supply">
-            <span class="zone-label">Upper Supply Zone (Resistance)</span>
-            <span class="zone-val" id="right-supply">-- — --</span>
-          </div>
-          <div class="zone-box demand">
-            <span class="zone-label">Lower Demand Zone (Support)</span>
-            <span class="zone-val" id="right-demand">-- — --</span>
-          </div>
-        </div>
-
-        <div class="zone-status">
-          <span>Intraday Range: <b class="mono" id="right-range">--</b></span>
-          <span class="status-highlight" id="right-note">Observing 5m price structure</span>
-        </div>
-      </div>
-
-      <!-- EDUCATIONAL & REGULATORY TRANSPARENCY CARD -->
-      <div class="desk-card">
-        <div class="desk-title">
-          <span>MARKET OBSERVATION DESK</span>
-          <span class="mono" id="feed-status" style="color:#34d399;font-size:10.5px;">LIVE FEED</span>
-        </div>
-        <p class="desk-note">
-          Supply &amp; Demand zones are derived dynamically from rolling 5-minute swing highs/lows and ATR volatility bands for educational chart study only.
-        </p>
-        <div class="desk-footer">
-          EDUCATIONAL PURPOSE ONLY • NOT FINANCIAL ADVICE
-        </div>
-      </div>
-    </footer>
+    
     <script
       is:inline
       define:vars={{
