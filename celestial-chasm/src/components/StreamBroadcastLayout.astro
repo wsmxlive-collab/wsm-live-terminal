@@ -123,7 +123,7 @@ const leftTvConfig = JSON.stringify({
   hide_legend: false,
   save_image: false,
   allow_symbol_change: false,
-  hide_volume: true, studies: ["MAExp@tv-basicstudies"],
+  hide_volume: true, studies: ["MAExp@tv-basicstudies", "BB@tv-basicstudies"],
 });
 
 const rightTvConfig = JSON.stringify({
@@ -139,7 +139,7 @@ const rightTvConfig = JSON.stringify({
   hide_legend: false,
   save_image: false,
   allow_symbol_change: false,
-  hide_volume: true, studies: ["MAExp@tv-basicstudies"],
+  hide_volume: true, studies: ["MAExp@tv-basicstudies", "BB@tv-basicstudies"],
 });
 
 const tickerConfig = JSON.stringify({
@@ -321,7 +321,7 @@ const newsConfig = JSON.stringify({
         top: 76px;
         left: 0;
         right: 0;
-        bottom: 146px;
+        bottom: 6px;
         display: grid;
         grid-template-columns: 1fr 1fr 330px;
         gap: 6px;
@@ -367,7 +367,7 @@ const newsConfig = JSON.stringify({
       /* RIGHT INTELLIGENCE SIDEBAR */
       .side-intel {
         display: grid;
-        grid-template-rows: 1fr 1fr;
+        grid-template-rows: 1fr 1fr auto;
         gap: 6px;
         min-width: 0;
         height: 100%;
@@ -644,6 +644,14 @@ const newsConfig = JSON.stringify({
               <div class="tradingview-widget-container__widget" style="width:100%;height:100%;"></div>
               <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async set:html={newsConfig}></script>
             </div>
+          </div>
+        </div>
+              <div style="background: linear-gradient(135deg, #1e1b4b, #0f172a); border: 2px solid #f59e0b; border-radius: 6px; padding: 10px 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+          <div style="color: #fbbf24; font-size: 13px; font-weight: 900; letter-spacing: 0.06em; line-height: 1.3;">
+            EDUCATIONAL PURPOSE ONLY
+          </div>
+          <div style="color: #f8fafc; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; margin-top: 2px;">
+            NOT FINANCIAL OR INVESTMENT ADVICE
           </div>
         </div>
       </aside>
