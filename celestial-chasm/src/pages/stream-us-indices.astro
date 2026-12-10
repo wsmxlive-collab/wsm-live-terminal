@@ -1,0 +1,21 @@
+---
+// FILE: src/pages/stream-us-indices.astro
+import StreamBroadcastLayout from "../components/StreamBroadcastLayout.astro";
+---
+
+<StreamBroadcastLayout
+  title="WSM LIVE • Nasdaq 100 (QQQ) & S&P 500 (SPY) 5m Terminal"
+  streamKey="indices"
+  themeColor="purple"
+  leftName="NASDAQ 100 (USTECH / QQQ)"
+  leftAssetKey="USTECH"
+  leftLabel="NDX / NQ1!"
+  leftSymbol="USTECH"
+  leftDecimals={2}
+  rightName="S&P 500 INDEX (US500 / SPY)"
+  rightAssetKey="US500"
+  rightLabel="SPX / ES1!"
+  rightSymbol="US500"
+  rightDecimals={2}
+  newsMarket="stock"
+/>

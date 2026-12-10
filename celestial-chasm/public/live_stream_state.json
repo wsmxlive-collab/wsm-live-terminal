@@ -1,0 +1,64 @@
+{
+  "updated_ist": "2026-12-10 14:49:00 IST",
+  "engine_status": "\u25cf LIVE 24/7 SYNC",
+  "streams": {
+    "gold": {
+      "left": {
+        "name": "GOLD",
+        "side": "SHORT",
+        "badge": "SHORT LIVE",
+        "levels_text": "Entry:3787.30 | SL:3798.41 | T1:3773.41 | T2:3759.53 | LTP:3790.10",
+        "pnl_text": "-2.80 pts",
+        "pnl_val": -2.8
+      },
+      "right": {
+        "name": "SILVER",
+        "side": "SHORT",
+        "badge": "SHORT LIVE",
+        "levels_text": "Entry:45.180 | SL:45.295 | T1:45.036 | T2:44.892 | LTP:45.185",
+        "pnl_text": "-0.005 pts",
+        "pnl_val": -0.005
+      }
+    },
+    "energy": {
+      "left": {
+        "name": "CRUDE OIL",
+        "side": "SHORT",
+        "badge": "SHORT LIVE",
+        "levels_text": "Entry:81.80 | TSL:81.80 | T1:81.44 | T2:81.08 | LTP:81.77",
+        "pnl_text": "\ud83d\udee1BE +0.03 pts",
+        "pnl_val": 0.03
+      },
+      "right": {
+        "name": "NAT GAS",
+        "side": "SHORT",
+        "badge": "SHORT LIVE",
+        "levels_text": "Entry:3.611 | SL:3.623 | T1:3.596 | T2:3.581 | LTP:3.615",
+        "pnl_text": "-0.004 pts",
+        "pnl_val": -0.004
+      }
+    },
+    "crypto": {
+      "left": {
+        "name": "BITCOIN",
+        "side": "WAIT",
+        "badge": "WAIT",
+        "levels_text": "LTP:47642.79  |  Scanning 20 EMA Zone 47746.49-47996.12",
+        "pnl_text": "0.00 pts",
+        "pnl_val": 0.0
+      },
+      "right": {
+        "name": "ETHEREUM",
+        "side": "WAIT",
+        "badge": "WAIT",
+        "levels_text": "LTP:1458.54  |  Scanning 20 EMA Zone 1459.39-1466.24",
+        "pnl_text": "0.00 pts",
+        "pnl_val": 0.0
+      }
+    }
+  },
+  "excel": {
+    "line1": "Today's Trades: 6  |  Win Rate: 50.0%  |  Today Net: +349.61 pts",
+    "line2": "Monthly (Dec 26): +349.61 pts  \u2022  Spot-Matched Feed Active"
+  }
+}
