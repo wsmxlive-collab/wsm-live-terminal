@@ -1,21 +1,25 @@
 ---
-// FILE: src/components/StreamBroadcastLayout.astro (PART 1 of 2)
-// Self-contained WSM Live Broadcast Terminal (100% Cloudflare Pages Static Compatible)
+// FILE: src/components/StreamBroadcastLayout.astro (PART 1 of 2 — Markup & Styling)
+// Monetization-safe & SEBI-safe WSM Live Broadcast Desk:
+// - Zero Buy/Sell/Stop/Target calls (100% educational market observation)
+// - Color-coded intraday Supply (Resistance) & Demand (Support) zones
+// - Large high-contrast Live Price & % Change cards for mobile/1080p YouTube clarity
+// - 4 Global Trading Hub Clocks (UTC, NYC, LON, IND) + Active Session & Economic Countdown
 
 export interface Props {
   title?: string;
-  pairId?: string;
+  pairId?: "gold" | "energy" | "crypto" | "indices";
   streamKey?: "gold" | "energy" | "crypto" | "indices";
   themeColor?: "amber" | "blue" | "emerald" | "purple";
+  leftName?: string;
   leftAsset?: string;
   leftAssetKey?: string;
-  leftName?: string;
   leftLabel?: string;
   leftSymbol?: string;
   leftDecimals?: number;
+  rightName?: string;
   rightAsset?: string;
   rightAssetKey?: string;
-  rightName?: string;
   rightLabel?: string;
   rightSymbol?: string;
   rightDecimals?: number;
@@ -23,46 +27,23 @@ export interface Props {
 }
 
 const props = Astro.props;
-const title = props.title || "WSM Live Broadcast Terminal";
-const rawKey = (props.streamKey || props.pairId || "gold").toLowerCase();
 
-const streamKey: "gold" | "energy" | "crypto" | "indices" =
-  rawKey.includes("oil") || rawKey.includes("energy") || rawKey.includes("gas")
-    ? "energy"
-    : rawKey.includes("crypto") || rawKey.includes("btc")
-    ? "crypto"
-    : rawKey.includes("ind") || rawKey.includes("us100") || rawKey.includes("spx")
-    ? "indices"
-    : "gold";
-
-const defaultThemeByStream: Record<string, "amber" | "blue" | "emerald" | "purple"> = {
-  gold: "amber",
-  energy: "blue",
-  crypto: "emerald",
-  indices: "purple",
-};
-
-const themeColor = props.themeColor || defaultThemeByStream[streamKey] || "amber";
+const streamKey = props.streamKey || props.pairId || "gold";
+const themeColor =
+  props.themeColor ||
+  (streamKey === "energy"
+    ? "blue"
+    : streamKey === "crypto"
+    ? "emerald"
+    : streamKey === "indices"
+    ? "purple"
+    : "amber");
 
 const leftAssetKey = (props.leftAssetKey || props.leftAsset || "GOLD").toUpperCase();
 const rightAssetKey = (props.rightAssetKey || props.rightAsset || "SILVER").toUpperCase();
 
-const defaultDecimals: Record<string, number> = {
-  GOLD: 2,
-  SILVER: 3,
-  CRUDE: 2,
-  NATGAS: 3,
-  BTC: 2,
-  ETH: 2,
-  USTECH: 2,
-  US500: 2,
-};
-
-const leftDecimals = props.leftDecimals ?? defaultDecimals[leftAssetKey] ?? 2;
-const rightDecimals = props.rightDecimals ?? defaultDecimals[rightAssetKey] ?? 2;
-
-const leftName = props.leftName || props.leftLabel || leftAssetKey;
-const rightName = props.rightName || props.rightLabel || rightAssetKey;
+const leftName = props.leftName || leftAssetKey;
+const rightName = props.rightName || rightAssetKey;
 const leftLabel = props.leftLabel || leftName;
 const rightLabel = props.rightLabel || rightName;
 
@@ -90,9 +71,11 @@ const newsMarket =
     ? "indices"
     : "forex");
 
+const title = props.title || `WSM Live Desk — ${leftLabel} & ${rightLabel}`;
+
 const themeMap = {
   amber: {
-    border: "rgba(245, 158, 11, 0.38)",
+    border: "rgba(245, 158, 11, 0.35)",
     headerBg: "linear-gradient(90deg, rgba(120, 53, 15, 0.55), rgba(10, 15, 25, 0.96))",
     titleText: "#fcd34d",
     badgeBg: "rgba(245, 158, 11, 0.16)",
@@ -100,24 +83,24 @@ const themeMap = {
     badgeText: "#fbbf24",
   },
   blue: {
-    border: "rgba(59, 130, 246, 0.38)",
-    headerBg: "linear-gradient(90deg, rgba(30, 58, 138, 0.58), rgba(10, 15, 25, 0.96))",
+    border: "rgba(59, 130, 246, 0.35)",
+    headerBg: "linear-gradient(90deg, rgba(30, 58, 138, 0.55), rgba(10, 15, 25, 0.96))",
     titleText: "#93c5fd",
     badgeBg: "rgba(59, 130, 246, 0.16)",
     badgeBorder: "rgba(59, 130, 246, 0.45)",
     badgeText: "#60a5fa",
   },
   emerald: {
-    border: "rgba(16, 185, 129, 0.38)",
-    headerBg: "linear-gradient(90deg, rgba(6, 78, 59, 0.58), rgba(10, 15, 25, 0.96))",
+    border: "rgba(16, 185, 129, 0.35)",
+    headerBg: "linear-gradient(90deg, rgba(6, 78, 59, 0.55), rgba(10, 15, 25, 0.96))",
     titleText: "#6ee7b7",
     badgeBg: "rgba(16, 185, 129, 0.16)",
     badgeBorder: "rgba(16, 185, 129, 0.45)",
     badgeText: "#34d399",
   },
   purple: {
-    border: "rgba(168, 85, 247, 0.4)",
-    headerBg: "linear-gradient(90deg, rgba(88, 28, 135, 0.58), rgba(10, 15, 25, 0.96))",
+    border: "rgba(168, 85, 247, 0.35)",
+    headerBg: "linear-gradient(90deg, rgba(88, 28, 135, 0.55), rgba(10, 15, 25, 0.96))",
     titleText: "#d8b4fe",
     badgeBg: "rgba(168, 85, 247, 0.16)",
     badgeBorder: "rgba(168, 85, 247, 0.45)",
@@ -139,9 +122,8 @@ const leftTvConfig = JSON.stringify({
   hide_top_toolbar: false,
   hide_legend: false,
   save_image: false,
+  allow_symbol_change: false,
   studies: ["MASimple@tv-basicstudies"],
-  backgroundColor: "#0a0f1c",
-  gridColor: "rgba(30, 41, 59, 0.45)",
 });
 
 const rightTvConfig = JSON.stringify({
@@ -156,9 +138,27 @@ const rightTvConfig = JSON.stringify({
   hide_top_toolbar: false,
   hide_legend: false,
   save_image: false,
+  allow_symbol_change: false,
   studies: ["MASimple@tv-basicstudies"],
-  backgroundColor: "#0a0f1c",
-  gridColor: "rgba(30, 41, 59, 0.45)",
+});
+
+const tickerConfig = JSON.stringify({
+  symbols: [
+    { proName: "OANDA:XAUUSD", title: "GOLD" },
+    { proName: "OANDA:XAGUSD", title: "SILVER" },
+    { proName: "TVC:USOIL", title: "WTI OIL" },
+    { proName: "CAPITALCOM:NATURALGAS", title: "NATGAS" },
+    { proName: "BINANCE:BTCUSDT", title: "BTC" },
+    { proName: "BINANCE:ETHUSDT", title: "ETH" },
+    { proName: "CAPITALCOM:US100", title: "US100" },
+    { proName: "CAPITALCOM:US500", title: "US500" },
+    { proName: "TVC:DXY", title: "DXY" },
+  ],
+  showSymbolLogo: false,
+  isTransparent: true,
+  displayMode: "regular",
+  colorTheme: "dark",
+  locale: "en",
 });
 
 const calendarConfig = JSON.stringify({
@@ -168,14 +168,14 @@ const calendarConfig = JSON.stringify({
   height: "100%",
   locale: "en",
   importanceFilter: "0,1",
-  countryFilter: "us,eu,gb,jp,cn,in",
+  countryFilter: "us,eu,gb,jp,cn",
 });
 
-const timelineConfig = JSON.stringify({
+const newsConfig = JSON.stringify({
   feedMode: "market",
-  market: newsMarket === "indices" ? "stock" : newsMarket,
+  market: newsMarket,
   isTransparent: true,
-  displayMode: "regular",
+  displayMode: "compact",
   width: "100%",
   height: "100%",
   colorTheme: "dark",
@@ -208,7 +208,7 @@ const timelineConfig = JSON.stringify({
       body {
         width: 100%;
         height: 100%;
-        background-color: #060911;
+        background-color: #050811;
         color: #f1f5f9;
         font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
         overflow: hidden;
@@ -217,140 +217,142 @@ const timelineConfig = JSON.stringify({
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       }
 
-      /* TOP UNIVERSAL CLOCK & TICKER BAR */
+      /* TOP GLOBAL CLOCKS & SESSION BAR */
       .top-bar {
         position: fixed;
         top: 0;
         left: 0;
         right: 0;
         height: 40px;
-        background: #0c1220;
+        background: #0a101d;
         border-bottom: 1px solid #1e293b;
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
         z-index: 40;
+        gap: 10px;
       }
-      .clock-strip {
-        height: 100%;
+      .brand-pill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        color: #f8fafc;
+        white-space: nowrap;
+      }
+      .live-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #ef4444;
+        box-shadow: 0 0 10px #ef4444;
+      }
+      .clocks-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .clock-chip {
+        background: #0f172a;
+        border: 1px solid #1e293b;
+        border-radius: 5px;
+        padding: 3px 9px;
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #e2e8f0;
+        white-space: nowrap;
+      }
+      .clock-chip span {
+        color: #94a3b8;
+        font-weight: 700;
+        margin-right: 4px;
+      }
+      .session-badge {
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        color: #34d399;
+        border-radius: 5px;
+        padding: 3px 10px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+      .nav-links {
         display: flex;
         align-items: center;
         gap: 6px;
-        padding: 0 10px;
-        background: #0f172a;
-        border-right: 1px solid #1e293b;
-        flex-shrink: 0;
       }
-      .tz-chip {
-        font-size: 12px;
-        font-weight: 800;
-        padding: 3px 7px;
-        border-radius: 4px;
-        background: #1e293b;
-        color: #f8fafc;
-        border: 1px solid #334155;
-        white-space: nowrap;
-      }
-      .tz-chip span {
-        color: #fbbf24;
-        margin-right: 4px;
-      }
-      .session-pill {
-        font-size: 11.5px;
-        font-weight: 900;
-        padding: 3px 8px;
-        border-radius: 4px;
-        background: linear-gradient(90deg, #f59e0b, #d97706);
-        color: #090d16;
-        white-space: nowrap;
-      }
-      .ticker-track-wrap {
-        flex: 1;
-        height: 100%;
-        background: #14264b;
-        color: #ffffff;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-      }
-      .ticker-track {
-        display: inline-block;
-        white-space: nowrap;
-        font-size: 13.5px;
-        font-weight: 800;
-        letter-spacing: 0.03em;
-        padding-left: 100%;
-        animation: tickerSlide 44s linear infinite;
-      }
-      @keyframes tickerSlide {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-100%); }
-      }
-      .nav-pills {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        padding: 0 10px;
-        height: 100%;
-        background: #090e1a;
-        border-left: 1px solid #1e293b;
-        flex-shrink: 0;
-      }
-      .nav-pills a {
+      .nav-links a {
         text-decoration: none;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 800;
-        padding: 4px 8px;
-        border-radius: 4px;
-        color: #94a3b8;
+        padding: 4px 9px;
+        border-radius: 5px;
+        background: #0f172a;
         border: 1px solid #1e293b;
-        transition: 0.15s ease;
+        color: #94a3b8;
       }
-      .nav-pills a:hover,
-      .nav-pills a.active {
-        color: #ffffff;
-        background: #1e293b;
-        border-color: #38bdf8;
+      .nav-links a.active {
+        background: var(--badgeBg);
+        border-color: var(--badgeB);
+        color: var(--badgeC);
       }
 
-      /* MAIN STAGE: DUAL CHARTS + RIGHT SIDEBAR */
-      .stage-grid {
+      /* TICKER STRIP */
+      .ticker-strip {
         position: fixed;
         top: 40px;
         left: 0;
         right: 0;
-        bottom: 154px;
+        height: 36px;
+        background: #080d19;
+        border-bottom: 1px solid #1e293b;
+        z-index: 35;
+        overflow: hidden;
+      }
+
+      /* MAIN STAGE: 2 DUAL CHARTS + MACRO SIDEBAR */
+      .stage-grid {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        right: 0;
+        bottom: 146px;
         display: grid;
-        grid-template-columns: 1fr 1fr 340px;
+        grid-template-columns: 1fr 1fr 330px;
         gap: 6px;
         padding: 6px;
-        background: #060911;
+        background: #050811;
       }
       .chart-card {
         display: flex;
         flex-direction: column;
         background: #0a0f1c;
         border: 1px solid var(--borderC);
-        border-radius: 6px;
+        border-radius: 7px;
         overflow: hidden;
         min-width: 0;
       }
       .card-top {
-        height: 36px;
+        height: 34px;
         padding: 0 12px;
         background: var(--headerBg);
         border-bottom: 1px solid var(--borderC);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 800;
         letter-spacing: 0.04em;
         color: var(--titleC);
       }
       .card-top .pill {
-        font-size: 13px;
-        font-weight: 800;
-        padding: 3px 9px;
+        font-size: 11px;
+        padding: 2px 8px;
         border-radius: 4px;
         background: var(--badgeBg);
         border: 1px solid var(--badgeB);
@@ -362,7 +364,7 @@ const timelineConfig = JSON.stringify({
         height: 100%;
       }
 
-      /* RIGHT MACRO & LIVE NEWS SIDEBAR */
+      /* RIGHT INTELLIGENCE SIDEBAR */
       .side-intel {
         display: grid;
         grid-template-rows: 1fr 1fr;
@@ -375,29 +377,29 @@ const timelineConfig = JSON.stringify({
         flex-direction: column;
         background: #0a0f1c;
         border: 1px solid #1e293b;
-        border-radius: 6px;
+        border-radius: 7px;
         overflow: hidden;
       }
       .intel-top {
-        height: 32px;
+        height: 30px;
         padding: 0 10px;
         background: #10182b;
         border-bottom: 1px solid #1e293b;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 12.5px;
+        font-size: 11.5px;
         font-weight: 800;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
         color: #f87171;
       }
       .intel-top.blue {
         color: #38bdf8;
       }
       .intel-top .sub {
-        font-size: 11px;
+        font-size: 10px;
         padding: 2px 7px;
-        border-radius: 3px;
+        border-radius: 4px;
         background: #1e293b;
         color: #cbd5e1;
       }
@@ -407,306 +409,199 @@ const timelineConfig = JSON.stringify({
         height: 100%;
         overflow: hidden;
       }
-      .macro-note {
-        padding: 4px 10px;
-        background: rgba(120, 53, 15, 0.45);
-        border-top: 1px solid rgba(245, 158, 11, 0.3);
-        color: #fcd34d;
-        font-size: 11.5px;
-        font-weight: 700;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
 
-      /* BOTTOM WSM STRATEGY & PAPER LEDGER DOCK */
+      /* BOTTOM MONETIZATION-SAFE LIVE PRICE + SUPPLY & DEMAND DOCK */
       .bottom-dock {
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
-        height: 154px;
+        height: 146px;
         background: #070c18;
         border-top: 1px solid #1e293b;
         display: grid;
-        grid-template-columns: 1fr 560px;
+        grid-template-columns: 1fr 1fr 330px;
         gap: 6px;
         padding: 6px;
         z-index: 40;
       }
-      .dock-panel {
-        background: #0c1428;
+      .zone-card {
+        background: #0b1224;
         border: 1px solid #1e293b;
-        border-radius: 6px;
+        border-radius: 7px;
         padding: 8px 12px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
       }
-      .dock-header {
+      .price-row {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         justify-content: space-between;
-        font-size: 13.5px;
-        font-weight: 800;
-        letter-spacing: 0.04em;
+        gap: 8px;
       }
-      .live-tag {
-        font-size: 11.5px;
-        padding: 2px 9px;
-        border-radius: 4px;
-        background: #064e3b;
-        color: #34d399;
-        font-weight: 800;
+      .asset-tag {
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        color: var(--titleC);
       }
-      .live-tag.warn {
-        background: #334155;
+      .big-price {
+        font-size: 22px;
+        font-weight: 900;
+        color: #ffffff;
+        letter-spacing: 0.01em;
+      }
+      .pct-pill {
+        font-size: 13px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 5px;
+        background: rgba(148, 163, 184, 0.14);
         color: #cbd5e1;
       }
-      .edu-badge {
-        font-size: 11px;
-        padding: 2px 8px;
-        border-radius: 4px;
-        background: rgba(245, 158, 11, 0.16);
-        border: 1px solid rgba(245, 158, 11, 0.45);
-        color: #fcd34d;
-        font-weight: 800;
+      .pct-pill.up {
+        background: rgba(16, 185, 129, 0.18);
+        color: #34d399;
       }
-      .signal-grid {
+      .pct-pill.down {
+        background: rgba(239, 68, 68, 0.18);
+        color: #f87171;
+      }
+
+      /* COLOR-CODED SUPPLY & DEMAND ZONE BAR */
+      .zones-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 8px;
-        margin-top: 4px;
+        margin: 4px 0;
       }
-      .signal-box {
-        background: #080e1d;
-        border: 1px solid #1e293b;
-        border-radius: 5px;
-        padding: 7px 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-      .signal-top-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-      }
-      .signal-title {
-        font-size: 14px;
-        font-weight: 800;
-        color: #f8fafc;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .bias-chip {
-        font-size: 11px;
-        font-weight: 900;
-        padding: 2px 7px;
-        border-radius: 4px;
-        flex-shrink: 0;
-      }
-      .bias-chip.bull {
-        background: rgba(16, 185, 129, 0.18);
-        color: #34d399;
-        border: 1px solid rgba(16, 185, 129, 0.45);
-      }
-      .bias-chip.bear {
-        background: rgba(239, 68, 68, 0.18);
-        color: #f87171;
-        border: 1px solid rgba(239, 68, 68, 0.45);
-      }
-      .float-chip {
-        font-size: 11.5px;
-        font-weight: 900;
-        padding: 2px 7px;
-        border-radius: 4px;
-        background: #1e293b;
-        border: 1px solid #334155;
-      }
-      .signal-levels {
-        font-size: 13px;
-        font-weight: 700;
-        color: #cbd5e1;
-      }
-      .signal-note {
-        font-size: 11.5px;
-        color: #94a3b8;
-      }
-
-      /* RIGHT LEDGER PANEL */
-      .kpi-row {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-      }
-      .kpi-box {
-        background: #080e1d;
-        border: 1px solid #1e293b;
+      .zone-box {
         border-radius: 5px;
         padding: 5px 9px;
-      }
-      .kpi-label {
-        font-size: 10.5px;
-        font-weight: 700;
-        color: #94a3b8;
-        text-transform: uppercase;
-      }
-      .kpi-val {
-        font-size: 19px;
-        font-weight: 900;
-        color: #f8fafc;
-        margin-top: 1px;
-      }
-      .ledger-actions {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-      }
-      .btn-action {
-        flex: 1;
-        padding: 6px 10px;
-        border-radius: 5px;
-        font-size: 12px;
-        font-weight: 800;
-        cursor: pointer;
-        border: 1px solid #334155;
-        background: #1e293b;
-        color: #f8fafc;
-        transition: 0.15s ease;
-      }
-      .btn-action:hover {
-        border-color: #38bdf8;
-        background: #273549;
-      }
-      .btn-action.excel {
-        background: linear-gradient(90deg, #065f46, #047857);
-        border-color: #10b981;
-        color: #ffffff;
-      }
-
-      /* SLIDE-DOWN TRADE ALERT TOAST (HIDDEN WHEN IDLE) */
-      .trade-toast {
-        position: fixed;
-        top: 48px;
-        left: 50%;
-        transform: translateX(-50%) translateY(-220%);
-        opacity: 0;
-        pointer-events: none;
-        background: linear-gradient(90deg, #064e3b, #1e3a8a);
-        border: 2px solid #34d399;
-        color: #ffffff;
-        padding: 10px 22px;
-        border-radius: 8px;
-        font-size: 14px;
-        font-weight: 900;
-        letter-spacing: 0.03em;
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
-        z-index: 80;
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-        white-space: nowrap;
-      }
-      .trade-toast.short-alert {
-        background: linear-gradient(90deg, #7f1d1d, #1e3a8a);
-        border-color: #f87171;
-      }
-      .trade-toast.show {
-        transform: translateX(-50%) translateY(0);
-        opacity: 1;
-      }
-
-      /* TRADE HISTORY MODAL */
-      .modal-backdrop {
-        position: fixed;
-        inset: 0;
-        background: rgba(2, 6, 23, 0.85);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 90;
-        padding: 24px;
-      }
-      .modal-card {
-        width: 100%;
-        max-width: 1040px;
-        max-height: 82vh;
-        background: #0c1428;
-        border: 1px solid #334155;
-        border-radius: 10px;
         display: flex;
         flex-direction: column;
-        overflow: hidden;
+        gap: 2px;
       }
-      .modal-head {
-        padding: 14px 18px;
-        background: #10182b;
-        border-bottom: 1px solid #1e293b;
+      .zone-box.supply {
+        background: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+      }
+      .zone-box.demand {
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+      }
+      .zone-label {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .zone-box.supply .zone-label {
+        color: #fca5a5;
+      }
+      .zone-box.demand .zone-label {
+        color: #6ee7b7;
+      }
+      .zone-val {
+        font-size: 13.5px;
+        font-weight: 900;
+        color: #f8fafc;
+      }
+
+      .zone-status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #94a3b8;
+        border-top: 1px solid #1e293b;
+        padding-top: 4px;
+      }
+      .status-highlight {
+        color: #e2e8f0;
+        font-weight: 800;
+      }
+
+      /* RIGHT DESK INFO & EDUCATIONAL NOTICE PANEL */
+      .desk-card {
+        background: #0b1224;
+        border: 1px solid #1e293b;
+        border-radius: 7px;
+        padding: 8px 11px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .desk-title {
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        color: #38bdf8;
         display: flex;
         align-items: center;
         justify-content: space-between;
       }
-      .modal-body {
-        padding: 14px 18px;
-        overflow-y: auto;
+      .desk-note {
+        font-size: 11px;
+        line-height: 1.4;
+        color: #cbd5e1;
       }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 13px;
-      }
-      th,
-      td {
-        padding: 9px 10px;
-        text-align: left;
-        border-bottom: 1px solid #1e293b;
-      }
-      th {
-        color: #94a3b8;
-        font-size: 11.5px;
-        text-transform: uppercase;
+      .desk-footer {
+        font-size: 10.5px;
+        font-weight: 800;
+        color: #fbbf24;
+        background: rgba(245, 158, 11, 0.12);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        border-radius: 4px;
+        padding: 4px 7px;
+        text-align: center;
       }
     </style>
   </head>
   <body>
-    <div class="trade-toast mono" id="trade-toast" style="display:none;"></div>
-
-    <!-- TOP UNIVERSAL CLOCK & TICKER BAR -->
+    <!-- TOP BAR: BRAND + 4 GLOBAL TRADING CLOCKS + ACTIVE SESSION -->
     <header class="top-bar">
-      <div class="clock-strip mono">
-        <div class="tz-chip"><span>UTC</span><b id="clk-utc">--:--:--</b></div>
-        <div class="tz-chip"><span>NYC</span><b id="clk-nyc">--:--:--</b></div>
-        <div class="tz-chip"><span>LON</span><b id="clk-lon">--:--:--</b></div>
-        <div class="tz-chip"><span>IND</span><b id="clk-ind">--:--:--</b></div>
-        <div class="session-pill" id="session-badge">GLOBAL SESSION</div>
+      <div class="brand-pill">
+        <span class="live-dot"></span>
+        <span>WSMLIVE.COM • CHART STUDY DESK</span>
       </div>
 
-      <div class="ticker-track-wrap">
-        <div class="ticker-track mono">
-          WSM LIVE BROADCAST TERMINAL • EDUCATIONAL & RESEARCH PURPOSE ONLY • NOT FINANCIAL ADVICE • WEBSITE: WSMLIVE.COM • CONTACT: CONTACT@WSMLIVE.COM • REAL-TIME 5M MULTI-ASSET ANALYTICS
-        </div>
+      <div class="clocks-row mono">
+        <div class="clock-chip"><span>UTC</span><b id="clk-utc">--:--:--</b></div>
+        <div class="clock-chip"><span>NYC</span><b id="clk-nyc">--:--:--</b></div>
+        <div class="clock-chip"><span>LON</span><b id="clk-lon">--:--:--</b></div>
+        <div class="clock-chip"><span>IND</span><b id="clk-ind">--:--:--</b></div>
+        <div class="session-badge" id="session-badge">GLOBAL SESSION</div>
       </div>
 
-      <nav class="nav-pills mono">
-        <a href="/stream-gold-silver" class={streamKey === "gold" ? "active" : ""}>METALS</a>
-        <a href="/stream-oil-gas" class={streamKey === "energy" ? "active" : ""}>OIL & GAS</a>
-        <a href="/stream-crypto" class={streamKey === "crypto" ? "active" : ""}>CRYPTO</a>
-        <a href="/stream-us-indices" class={streamKey === "indices" ? "active" : ""}>US INDICES</a>
+      <nav class="nav-links">
+        <a href="/stream-gold-silver" class={streamKey === "gold" ? "active" : ""}>GOLD / SILVER</a>
+        <a href="/stream-oil-gas" class={streamKey === "energy" ? "active" : ""}>OIL / GAS</a>
+        <a href="/stream-crypto" class={streamKey === "crypto" ? "active" : ""}>BTC / ETH</a>
+        <a href="/stream-us-indices" class={streamKey === "indices" ? "active" : ""}>US100 / US500</a>
       </nav>
     </header>
 
-    <!-- MAIN DUAL CHART + RIGHT INTEL STAGE -->
+    <!-- CROSS-MARKET TAPE -->
+    <div class="ticker-strip">
+      <div class="tradingview-widget-container" style="width:100%;height:100%;">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async set:html={tickerConfig}></script>
+      </div>
+    </div>
+
+    <!-- MAIN STAGE: DUAL 5M CHARTS + MACRO SIDEBAR -->
     <main class="stage-grid">
       <section class="chart-card">
         <div class="card-top">
-          <span>{leftLabel} • 5M LIVE</span>
-          <span class="pill mono" id="left-pill">{leftAssetKey} • --</span>
+          <span>{leftLabel} • 5M CANDLESTICKS</span>
+          <span class="pill mono">{leftTvSymbol}</span>
         </div>
         <div class="tv-canvas">
-          <div class="tradingview-widget-container" style="height:100%;width:100%">
-            <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+          <div class="tradingview-widget-container" style="width:100%;height:100%;">
+            <div class="tradingview-widget-container__widget" style="width:100%;height:100%;"></div>
             <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async set:html={leftTvConfig}></script>
           </div>
         </div>
@@ -714,12 +609,12 @@ const timelineConfig = JSON.stringify({
 
       <section class="chart-card">
         <div class="card-top">
-          <span>{rightLabel} • 5M LIVE</span>
-          <span class="pill mono" id="right-pill">{rightAssetKey} • --</span>
+          <span>{rightLabel} • 5M CANDLESTICKS</span>
+          <span class="pill mono">{rightTvSymbol}</span>
         </div>
         <div class="tv-canvas">
-          <div class="tradingview-widget-container" style="height:100%;width:100%">
-            <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+          <div class="tradingview-widget-container" style="width:100%;height:100%;">
+            <div class="tradingview-widget-container__widget" style="width:100%;height:100%;"></div>
             <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async set:html={rightTvConfig}></script>
           </div>
         </div>
@@ -728,612 +623,304 @@ const timelineConfig = JSON.stringify({
       <aside class="side-intel">
         <div class="intel-card">
           <div class="intel-top">
-            <span>MACRO ECONOMIC CALENDAR</span>
-            <span class="sub mono">HIGH IMPACT</span>
+            <span>ECONOMIC CALENDAR</span>
+            <span class="sub">HIGH & MED IMPACT</span>
           </div>
           <div class="intel-frame">
-            <div class="tradingview-widget-container" style="height:100%;width:100%">
-              <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+            <div class="tradingview-widget-container" style="width:100%;height:100%;">
+              <div class="tradingview-widget-container__widget" style="width:100%;height:100%;"></div>
               <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async set:html={calendarConfig}></script>
             </div>
           </div>
-          <div class="macro-note mono">⚠ DISCLAIMER: SIMULATED PAPER ANALYTICS • NOT FINANCIAL ADVICE</div>
         </div>
 
         <div class="intel-card">
           <div class="intel-top blue">
-            <span>LIVE MARKET WIRE</span>
-            <span class="sub mono">REAL-TIME</span>
+            <span>MARKET HEADLINES</span>
+            <span class="sub">LIVE WIRE</span>
           </div>
           <div class="intel-frame">
-            <div class="tradingview-widget-container" style="height:100%;width:100%">
-              <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
-              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async set:html={timelineConfig}></script>
+            <div class="tradingview-widget-container" style="width:100%;height:100%;">
+              <div class="tradingview-widget-container__widget" style="width:100%;height:100%;"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async set:html={newsConfig}></script>
             </div>
           </div>
         </div>
       </aside>
     </main>
 
-    <!-- BOTTOM WSM STRATEGY & PAPER LEDGER DOCK -->
+    <!-- BOTTOM DOCK: LIVE PRICE CARDS + COLOR-CODED SUPPLY & DEMAND ZONES -->
     <footer class="bottom-dock">
-      <div class="dock-panel">
-        <div class="dock-header">
-          <span style="color:#38bdf8;">WSM 5M STRATEGY ENGINE • 4-STAGE TRAILING</span>
-          <span class="live-tag mono" id="engine-status-tag">CONNECTING FEED...</span>
+      <!-- LEFT ASSET ZONE CARD -->
+      <div class="zone-card">
+        <div class="price-row">
+          <span class="asset-tag">{leftLabel} ({leftAssetKey})</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="big-price mono" id="left-price">--</span>
+            <span class="pct-pill mono" id="left-pct">--%</span>
+          </div>
         </div>
 
-        <div class="signal-grid">
-          <div class="signal-box">
-            <div class="signal-top-row">
-              <span class="signal-title" id="left-setup-title">Initializing {leftAssetKey}...</span>
-              <span class="float-chip mono" id="left-float" style="display:none;">LIVE 0.00R</span>
-              <span class="bias-chip mono bull" id="left-signal-badge">SCANNING</span>
-            </div>
-            <div class="signal-levels mono" id="left-levels">9 EMA: -- | 20 EMA: -- | ATR(14): --</div>
-            <div class="signal-note" id="left-note">Educational paper simulator initializing...</div>
+        <div class="zones-grid mono">
+          <div class="zone-box supply">
+            <span class="zone-label">Upper Supply Zone (Resistance)</span>
+            <span class="zone-val" id="left-supply">-- — --</span>
           </div>
+          <div class="zone-box demand">
+            <span class="zone-label">Lower Demand Zone (Support)</span>
+            <span class="zone-val" id="left-demand">-- — --</span>
+          </div>
+        </div>
 
-          <div class="signal-box">
-            <div class="signal-top-row">
-              <span class="signal-title" id="right-setup-title">Initializing {rightAssetKey}...</span>
-              <span class="float-chip mono" id="right-float" style="display:none;">LIVE 0.00R</span>
-              <span class="bias-chip mono bull" id="right-signal-badge">SCANNING</span>
-            </div>
-            <div class="signal-levels mono" id="right-levels">9 EMA: -- | 20 EMA: -- | ATR(14): --</div>
-            <div class="signal-note" id="right-note">Educational paper simulator initializing...</div>
-          </div>
+        <div class="zone-status">
+          <span>Intraday Range: <b class="mono" id="left-range">--</b></span>
+          <span class="status-highlight" id="left-note">Observing 5m price structure</span>
         </div>
       </div>
 
-      <div class="dock-panel">
-        <div class="dock-header">
-          <span style="color:#fbbf24;">COMBINED 8-ASSET PAPER LEDGER</span>
-          <span class="edu-badge mono">PAPER TRADE • EDUCATIONAL ONLY</span>
-        </div>
-
-        <div class="kpi-row mono">
-          <div class="kpi-box">
-            <div class="kpi-label">Closed Trades</div>
-            <div class="kpi-val" id="kpi-count">0</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Win Rate</div>
-            <div class="kpi-val" id="kpi-winrate">0%</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Net Return (R)</div>
-            <div class="kpi-val" id="kpi-netr">+0.00R</div>
+      <!-- RIGHT ASSET ZONE CARD -->
+      <div class="zone-card">
+        <div class="price-row">
+          <span class="asset-tag">{rightLabel} ({rightAssetKey})</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="big-price mono" id="right-price">--</span>
+            <span class="pct-pill mono" id="right-pct">--%</span>
           </div>
         </div>
 
-        <div class="ledger-actions">
-          <button class="btn-action mono" id="btn-open-history">📋 View Paper History</button>
-          <button class="btn-action excel mono" id="btn-export-excel">📥 Download Excel (.xlsx)</button>
+        <div class="zones-grid mono">
+          <div class="zone-box supply">
+            <span class="zone-label">Upper Supply Zone (Resistance)</span>
+            <span class="zone-val" id="right-supply">-- — --</span>
+          </div>
+          <div class="zone-box demand">
+            <span class="zone-label">Lower Demand Zone (Support)</span>
+            <span class="zone-val" id="right-demand">-- — --</span>
+          </div>
+        </div>
+
+        <div class="zone-status">
+          <span>Intraday Range: <b class="mono" id="right-range">--</b></span>
+          <span class="status-highlight" id="right-note">Observing 5m price structure</span>
+        </div>
+      </div>
+
+      <!-- EDUCATIONAL & REGULATORY TRANSPARENCY CARD -->
+      <div class="desk-card">
+        <div class="desk-title">
+          <span>MARKET OBSERVATION DESK</span>
+          <span class="mono" id="feed-status" style="color:#34d399;font-size:10.5px;">LIVE FEED</span>
+        </div>
+        <p class="desk-note">
+          Supply &amp; Demand zones are derived dynamically from rolling 5-minute swing highs/lows and ATR volatility bands for educational chart study only.
+        </p>
+        <div class="desk-footer">
+          EDUCATIONAL PURPOSE ONLY • NOT FINANCIAL ADVICE
         </div>
       </div>
     </footer>
+    <script
+      is:inline
+      define:vars={{
+        leftAssetKey,
+        rightAssetKey,
+        leftDecimalsProp: props.leftDecimals ?? null,
+        rightDecimalsProp: props.rightDecimals ?? null,
+      }}
+    >
+      const ASSET_CONFIG = {
+        GOLD: { symbol: "XAUUSD=X", fallback: "GC=F", decimals: 2, isCrypto: false },
+        SILVER: { symbol: "XAGUSD=X", fallback: "SI=F", decimals: 3, isCrypto: false },
+        CRUDE: { symbol: "CL=F", fallback: "USO", decimals: 2, isCrypto: false },
+        NATGAS: { symbol: "NG=F", fallback: "UNG", decimals: 3, isCrypto: false },
+        BTC: { symbol: "BTCUSDT", fallback: "BTCUSDT", decimals: 2, isCrypto: true },
+        ETH: { symbol: "ETHUSDT", fallback: "ETHUSDT", decimals: 2, isCrypto: true },
+        USTECH: { symbol: "NQ=F", fallback: "QQQ", decimals: 2, isCrypto: false },
+        US500: { symbol: "ES=F", fallback: "SPY", decimals: 2, isCrypto: false },
+      };
 
-    <!-- TRADE HISTORY MODAL -->
-    <div class="modal-backdrop" id="history-modal">
-      <div class="modal-card">
-        <div class="modal-head">
-          <div>
-            <strong style="font-size:16px;color:#fbbf24;">WSM Combined 8-Asset Simulated Paper Ledger</strong>
-            <div style="font-size:12px;color:#94a3b8;">Educational & Research Purpose Only • Gold, Silver, Crude, Gas, BTC, ETH, US100, US500</div>
-          </div>
-          <button class="btn-action mono" id="btn-close-history" style="max-width:110px;">✕ Close</button>
-        </div>
-        <div class="modal-body">
-          <table class="mono">
-            <thead>
-              <tr>
-                <th>Asset</th>
-                <th>Dir</th>
-                <th>Setup</th>
-                <th>Entry</th>
-                <th>Exit</th>
-                <th>Result (R)</th>
-                <th>Exit Reason</th>
-                <th>Closed (IST)</th>
-              </tr>
-            </thead>
-            <tbody id="history-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-<script is:inline src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+      function updateClocks() {
+        const now = new Date();
+        const fmt = (tz) =>
+          new Intl.DateTimeFormat("en-GB", {
+            timeZone: tz,
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false,
+          }).format(now);
 
-<script define:vars={{ leftAssetKey, rightAssetKey, leftDecimals, rightDecimals, leftLabel, rightLabel }}>
-  const STORAGE_KEY = "wsm_verified_ledger_v1";
-  const OPEN_TRADES_KEY = "wsm_open_trades_v1";
+        const elUtc = document.getElementById("clk-utc");
+        const elNyc = document.getElementById("clk-nyc");
+        const elLon = document.getElementById("clk-lon");
+        const elInd = document.getElementById("clk-ind");
+        const elSes = document.getElementById("session-badge");
 
-  const ASSET_META = {
-    GOLD: { symbol: "XAUUSD=X", fallback: "GC=F", name: "Gold", decimals: 2, isCrypto: false },
-    SILVER: { symbol: "XAGUSD=X", fallback: "SI=F", name: "Silver", decimals: 3, isCrypto: false },
-    CRUDE: { symbol: "CL=F", fallback: "USO", name: "WTI Crude Oil", decimals: 2, isCrypto: false },
-    NATGAS: { symbol: "NG=F", fallback: "UNG", name: "Natural Gas", decimals: 3, isCrypto: false },
-    BTC: { symbol: "BTCUSDT", fallback: "BTCUSDT", name: "Bitcoin", decimals: 2, isCrypto: true },
-    ETH: { symbol: "ETHUSDT", fallback: "ETHUSDT", name: "Ethereum", decimals: 2, isCrypto: true },
-    USTECH: { symbol: "NQ=F", fallback: "QQQ", name: "Nasdaq 100", decimals: 2, isCrypto: false },
-    US500: { symbol: "ES=F", fallback: "SPY", name: "S&P 500", decimals: 2, isCrypto: false }
-  };
+        if (elUtc) elUtc.textContent = fmt("UTC");
+        if (elNyc) elNyc.textContent = fmt("America/New_York");
+        if (elLon) elLon.textContent = fmt("Europe/London");
+        if (elInd) elInd.textContent = fmt("Asia/Kolkata");
 
-  let closedTrades = [];
-  let openPositions = {};
-  let toastTimer = null;
-
-  try {
-    closedTrades = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    openPositions = JSON.parse(localStorage.getItem(OPEN_TRADES_KEY) || "{}");
-  } catch (e) {
-    closedTrades = [];
-    openPositions = {};
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(closedTrades.slice(0, 500)));
-      localStorage.setItem(OPEN_TRADES_KEY, JSON.stringify(openPositions));
-    } catch (e) {}
-  }
-
-  // 1. UNIVERSAL TRADER CLOCKS (UTC, NYC, LON, IND)
-  function updateClocks() {
-    const now = new Date();
-    const fmt = (tz) =>
-      new Intl.DateTimeFormat("en-GB", {
-        timeZone: tz,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      }).format(now);
-
-    const utcEl = document.getElementById("clk-utc");
-    const nycEl = document.getElementById("clk-nyc");
-    const lonEl = document.getElementById("clk-lon");
-    const indEl = document.getElementById("clk-ind");
-    const sessEl = document.getElementById("session-badge");
-
-    if (utcEl) utcEl.textContent = fmt("UTC");
-    if (nycEl) nycEl.textContent = fmt("America/New_York");
-    if (lonEl) lonEl.textContent = fmt("Europe/London");
-    if (indEl) indEl.textContent = fmt("Asia/Kolkata");
-
-    const utcHour = now.getUTCHours();
-    let session = "TOKYO / ASIA";
-    if (utcHour >= 7 && utcHour < 12) session = "LONDON SESSION";
-    else if (utcHour >= 12 && utcHour < 16) session = "LON + NY OVERLAP";
-    else if (utcHour >= 16 && utcHour < 21) session = "NEW YORK SESSION";
-    else if (utcHour >= 21 || utcHour < 1) session = "AFTER-HOURS / CRYPTO";
-    if (sessEl) sessEl.textContent = session;
-  }
-  setInterval(updateClocks, 1000);
-  updateClocks();
-
-  // 2. AUDIO CHIME + TOAST OVERLAY
-  function playAlertChime(isWin = true) {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(isWin ? 660 : 420, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(isWin ? 880 : 310, ctx.currentTime + 0.18);
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.26);
-    } catch (e) {}
-  }
-
-  function triggerTradeToast(message, isShort = false, isWin = true) {
-    const toast = document.getElementById("trade-toast");
-    if (!toast) return;
-    toast.textContent = message;
-    toast.style.display = "block";
-    toast.className = `trade-toast mono show ${isShort ? "short-alert" : ""}`;
-    playAlertChime(isWin);
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove("show");
-      setTimeout(() => {
-        toast.style.display = "none";
-      }, 350);
-    }, 6500);
-  }
-
-  // 3. CLOUDFLARE-SAFE DIRECT BROWSER 5M OHLC FETCHER (NO NODE SERVER NEEDED)
-  async function fetchYahooDirect(yahooSym) {
-    const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?interval=5m&range=1d`;
-    const proxies = [
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
-      `https://corsproxy.io/?${encodeURIComponent(target)}`
-    ];
-    for (const url of proxies) {
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) continue;
-        const json = await res.json();
-        const result = json?.chart?.result?.[0];
-        if (!result || !result.timestamp) continue;
-        const q = result.indicators.quote[0];
-        const bars = [];
-        for (let i = 0; i < result.timestamp.length; i++) {
-          if (q.open[i] != null && q.close[i] != null && q.high[i] != null && q.low[i] != null) {
-            bars.push({
-              t: result.timestamp[i] * 1000,
-              o: Number(q.open[i]),
-              h: Number(q.high[i]),
-              l: Number(q.low[i]),
-              c: Number(q.close[i])
-            });
-          }
+        if (elSes) {
+          const utcHour = now.getUTCHours();
+          let session = "ASIA / PACIFIC SESSION";
+          if (utcHour >= 8 && utcHour < 13) session = "LONDON SESSION ACTIVE";
+          else if (utcHour >= 13 && utcHour < 17) session = "LONDON + NEW YORK OVERLAP";
+          else if (utcHour >= 17 && utcHour < 21) session = "NEW YORK SESSION ACTIVE";
+          else if (utcHour >= 21 || utcHour < 1) session = "AFTER-HOURS / GLOBEX";
+          elSes.textContent = session;
         }
-        if (bars.length >= 25) return bars.slice(-100);
-      } catch (e) {}
-    }
-    return null;
-  }
+      }
 
-  async function fetchAssetCandles(assetKey) {
-    const meta = ASSET_META[assetKey];
-    if (!meta) return null;
+      setInterval(updateClocks, 1000);
+      updateClocks();
 
-    if (meta.isCrypto) {
-      try {
-        const res = await fetch(
-          `https://api.binance.com/api/v3/klines?symbol=${meta.symbol}&interval=5m&limit=100`,
-          { cache: "no-store" }
-        );
-        if (res.ok) {
-          const rows = await res.json();
-          return rows.map((r) => ({
-            t: Number(r[0]),
-            o: Number(r[1]),
-            h: Number(r[2]),
-            l: Number(r[3]),
-            c: Number(r[4])
+      async function fetchBars(assetKey) {
+        const cfg = ASSET_CONFIG[assetKey] || ASSET_CONFIG.GOLD;
+        if (cfg.isCrypto) {
+          const res = await fetch(
+            `https://api.binance.com/api/v3/klines?symbol=${cfg.symbol}&interval=5m&limit=60`,
+            { cache: "no-store" }
+          );
+          if (!res.ok) throw new Error("Binance feed unavailable");
+          const raw = await res.json();
+          return raw.map((k) => ({
+            high: parseFloat(k[2]),
+            low: parseFloat(k[3]),
+            close: parseFloat(k[4]),
           }));
         }
-      } catch (e) {}
-      return null;
-    }
 
-    let bars = await fetchYahooDirect(meta.symbol);
-    if (!bars && meta.fallback !== meta.symbol) {
-      bars = await fetchYahooDirect(meta.fallback);
-    }
-    return bars;
-  }
+        const tryYahoo = async (sym) => {
+          const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(
+            sym
+          )}?interval=5m&range=1d`;
+          const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`;
+          const res = await fetch(proxyUrl, { cache: "no-store" });
+          if (!res.ok) throw new Error("Feed proxy error");
+          const data = await res.json();
+          const result = data?.chart?.result?.[0];
+          const quote = result?.indicators?.quote?.[0];
+          const metaPrev = result?.meta?.chartPreviousClose || result?.meta?.previousClose || null;
+          if (!quote || !quote.close) throw new Error("Incomplete quote data");
 
-  // 4. TECHNICAL INDICATORS (EMA 9, EMA 20, ATR 14)
-  function calcEMA(values, period) {
-    const k = 2 / (period + 1);
-    let ema = values[0];
-    const out = [ema];
-    for (let i = 1; i < values.length; i++) {
-      ema = values[i] * k + ema * (1 - k);
-      out.push(ema);
-    }
-    return out;
-  }
-
-  function calcATR(bars, period = 14) {
-    if (bars.length < period + 1) return 0.001;
-    const trs = [];
-    for (let i = 1; i < bars.length; i++) {
-      const h = bars[i].h;
-      const l = bars[i].l;
-      const pc = bars[i - 1].c;
-      trs.push(Math.max(h - l, Math.abs(h - pc), Math.abs(l - pc)));
-    }
-    const slice = trs.slice(-period);
-    return slice.reduce((a, b) => a + b, 0) / slice.length;
-  }
-
-  // 5. DUAL-ENTRY + 4-STAGE TRAILING PROFIT PAPER STRATEGY ENGINE
-  function evaluateAsset(side, assetKey, bars, decimals) {
-    const closes = bars.map((b) => b.c);
-    const ema9Arr = calcEMA(closes, 9);
-    const ema20Arr = calcEMA(closes, 20);
-    const ema9 = ema9Arr[ema9Arr.length - 1];
-    const ema20 = ema20Arr[ema20Arr.length - 1];
-    const atr = Math.max(calcATR(bars, 14), closes[closes.length - 1] * 0.0004);
-    const last = bars[bars.length - 1];
-    const prev = bars[bars.length - 2];
-    const price = last.c;
-    const isBull = ema9 >= ema20;
-
-    // Update top chart pill & header badge
-    const pillEl = document.getElementById(`${side}-pill`);
-    const badgeEl = document.getElementById(`${side}-signal-badge`);
-    if (pillEl) pillEl.textContent = `${assetKey} • ${price.toFixed(decimals)}`;
-    if (badgeEl) {
-      badgeEl.textContent = isBull ? "BULL BIAS" : "BEAR BIAS";
-      badgeEl.className = `bias-chip mono ${isBull ? "bull" : "bear"}`;
-    }
-
-    let pos = openPositions[assetKey];
-
-    // Manage active open paper position
-    if (pos) {
-      const risk = Math.abs(pos.entry - pos.initialSl) || atr * 0.6;
-      const rawMove = pos.dir === "LONG" ? price - pos.entry : pos.entry - price;
-      const currentR = rawMove / risk;
-
-      // Stage 1: +0.6R -> Move SL to Breakeven
-      if (pos.stage === 0 && currentR >= 0.6) {
-        pos.stage = 1;
-        pos.tsl = pos.entry;
-        triggerTradeToast(`[PAPER] ${assetKey} ${pos.dir} Stage 1: Breakeven Locked (+0.6R)`, pos.dir === "SHORT", true);
-      }
-      // Stage 2: Target 1 (1.5R) -> Book 50% (+0.75R) & lock +0.5R
-      if (pos.stage < 2 && currentR >= 1.5) {
-        pos.stage = 2;
-        pos.t1Booked = true;
-        pos.tsl = pos.dir === "LONG" ? pos.entry + risk * 0.5 : pos.entry - risk * 0.5;
-        triggerTradeToast(`[PAPER] ${assetKey} ${pos.dir} Hit T1 (+1.5R)! 50% Booked & +0.5R Locked`, pos.dir === "SHORT", true);
-      }
-      // Stage 3: +1.8R -> Dynamic 1.2x ATR Runner Trail
-      if (pos.stage >= 2 && currentR >= 1.8) {
-        pos.stage = 3;
-        const trailCandidate = pos.dir === "LONG" ? price - atr * 1.2 : price + atr * 1.2;
-        if (pos.dir === "LONG" && trailCandidate > pos.tsl) pos.tsl = trailCandidate;
-        if (pos.dir === "SHORT" && trailCandidate < pos.tsl) pos.tsl = trailCandidate;
-      }
-
-      // Check Exit (T2 full target at 2.8R or TSL hit)
-      const hitT2 = pos.dir === "LONG" ? price >= pos.t2 : price <= pos.t2;
-      const hitSl = pos.dir === "LONG" ? price <= pos.tsl : price >= pos.tsl;
-
-      if (hitT2 || hitSl) {
-        const exitPrice = hitT2 ? pos.t2 : pos.tsl;
-        const runnerR = (pos.dir === "LONG" ? exitPrice - pos.entry : pos.entry - exitPrice) / risk;
-        const realizedR = pos.t1Booked ? Number((0.75 + 0.5 * runnerR).toFixed(2)) : Number(runnerR.toFixed(2));
-        const now = new Date();
-        const istStr = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Kolkata",
-          dateStyle: "short",
-          timeStyle: "medium"
-        }).format(now);
-
-        closedTrades.unshift({
-          id: `${assetKey}-${Date.now()}`,
-          asset: assetKey,
-          name: ASSET_META[assetKey]?.name || assetKey,
-          dir: pos.dir,
-          setup: pos.setup,
-          entry: Number(pos.entry.toFixed(decimals)),
-          exit: Number(exitPrice.toFixed(decimals)),
-          r: realizedR,
-          reason: hitT2 ? "T2 Target (+2.8R)" : `Stage ${pos.stage} TSL`,
-          closedUtc: now.toISOString().replace("T", " ").slice(0, 19),
-          closedIst: istStr
-        });
-
-        triggerTradeToast(
-          `[PAPER EXIT] ${assetKey} ${pos.dir} Closed (${realizedR >= 0 ? "+" : ""}${realizedR}R)`,
-          pos.dir === "SHORT",
-          realizedR >= 0
-        );
-        delete openPositions[assetKey];
-        saveState();
-        pos = null;
-      } else {
-        openPositions[assetKey] = pos;
-        saveState();
-      }
-    }
-
-    // Check New Paper Entry if flat
-    if (!pos) {
-      const lookback = bars.slice(-14, -1);
-      const swingLow = Math.min(...lookback.map((b) => b.l));
-      const swingHigh = Math.max(...lookback.map((b) => b.h));
-
-      const bullSweep = isBull && last.l < swingLow && last.c > swingLow && last.c > last.o;
-      const bearSweep = !isBull && last.h > swingHigh && last.c < swingHigh && last.c < last.o;
-
-      const bullPullback = isBull && prev.l <= ema9 && last.c > ema9 && last.c > last.o;
-      const bearPullback = !isBull && prev.h >= ema9 && last.c < ema9 && last.c < last.o;
-
-      let entryDir = null;
-      let setupLabel = "";
-      if (bullSweep) {
-        entryDir = "LONG";
-        setupLabel = "5m Liquidity Sweep";
-      } else if (bearSweep) {
-        entryDir = "SHORT";
-        setupLabel = "5m Liquidity Sweep";
-      } else if (bullPullback) {
-        entryDir = "LONG";
-        setupLabel = "9/20 EMA Pullback";
-      } else if (bearPullback) {
-        entryDir = "SHORT";
-        setupLabel = "9/20 EMA Pullback";
-      }
-
-      if (entryDir) {
-        const stopDist = Math.max(atr * 0.65, price * 0.0008);
-        const initialSl = entryDir === "LONG" ? price - stopDist : price + stopDist;
-        const t1 = entryDir === "LONG" ? price + stopDist * 1.5 : price - stopDist * 1.5;
-        const t2 = entryDir === "LONG" ? price + stopDist * 2.8 : price - stopDist * 2.8;
-
-        pos = {
-          dir: entryDir,
-          setup: setupLabel,
-          entry: price,
-          initialSl,
-          tsl: initialSl,
-          t1,
-          t2,
-          stage: 0,
-          t1Booked: false,
-          openedAt: Date.now()
-        };
-        openPositions[assetKey] = pos;
-        saveState();
-        triggerTradeToast(
-          `[PAPER ENTRY] ${assetKey} ${entryDir} @ ${price.toFixed(decimals)} (${setupLabel})`,
-          entryDir === "SHORT",
-          true
-        );
-      }
-    }
-
-    // Render Card UI
-    const titleEl = document.getElementById(`${side}-setup-title`);
-    const levelsEl = document.getElementById(`${side}-levels`);
-    const noteEl = document.getElementById(`${side}-note`);
-    const floatEl = document.getElementById(`${side}-float`);
-
-    if (pos) {
-      const risk = Math.abs(pos.entry - pos.initialSl) || atr * 0.6;
-      const currentR = ((pos.dir === "LONG" ? price - pos.entry : pos.entry - price) / risk).toFixed(2);
-      if (titleEl) {
-        titleEl.textContent = `${pos.dir} • S${pos.stage} (${pos.setup})`;
-        titleEl.style.color = pos.dir === "LONG" ? "#34d399" : "#f87171";
-      }
-      if (floatEl) {
-        floatEl.style.display = "inline-block";
-        floatEl.textContent = `LIVE ${Number(currentR) >= 0 ? "+" : ""}${currentR}R`;
-        floatEl.style.color = Number(currentR) >= 0 ? "#34d399" : "#f87171";
-      }
-      if (levelsEl) {
-        levelsEl.textContent = `Entry: ${pos.entry.toFixed(decimals)} | TSL: ${pos.tsl.toFixed(decimals)} | T1: ${pos.t1.toFixed(decimals)} | T2: ${pos.t2.toFixed(decimals)}`;
-      }
-      if (noteEl) {
-        noteEl.textContent = `Paper trailing active • 9 EMA: ${ema9.toFixed(decimals)} | 20 EMA: ${ema20.toFixed(decimals)}`;
-      }
-    } else {
-      if (floatEl) floatEl.style.display = "none";
-      if (titleEl) {
-        titleEl.textContent = `Scanning 5m Liquidity Sweep & EMA Pullback...`;
-        titleEl.style.color = "#e2e8f0";
-      }
-      if (levelsEl) {
-        levelsEl.textContent = `9 EMA: ${ema9.toFixed(decimals)} | 20 EMA: ${ema20.toFixed(decimals)} | ATR(14): ${atr.toFixed(decimals)}`;
-      }
-      if (noteEl) {
-        noteEl.textContent = `Educational paper simulator flat • Waiting for confirmed 5m trigger`;
-      }
-    }
-  }
-
-  // 6. LEDGER KPI RENDERING & EXCEL (.XLSX) EXPORT
-  function renderLedgerStats() {
-    const total = closedTrades.length;
-    const wins = closedTrades.filter((t) => Number(t.r) > 0).length;
-    const netR = closedTrades.reduce((acc, t) => acc + Number(t.r || 0), 0);
-    const winRate = total > 0 ? Math.round((wins / total) * 100) : 0;
-
-    const kpiCount = document.getElementById("kpi-count");
-    const kpiWin = document.getElementById("kpi-winrate");
-    const kpiNet = document.getElementById("kpi-netr");
-
-    if (kpiCount) kpiCount.textContent = String(total);
-    if (kpiWin) kpiWin.textContent = `${winRate}%`;
-    if (kpiNet) {
-      kpiNet.textContent = `${netR >= 0 ? "+" : ""}${netR.toFixed(2)}R`;
-      kpiNet.style.color = netR >= 0 ? "#34d399" : "#f87171";
-    }
-  }
-
-  async function pollEngine() {
-    const statusTag = document.getElementById("engine-status-tag");
-    const [leftBars, rightBars] = await Promise.all([
-      fetchAssetCandles(leftAssetKey),
-      fetchAssetCandles(rightAssetKey)
-    ]);
-
-    if (leftBars) evaluateAsset("left", leftAssetKey, leftBars, leftDecimals);
-    if (rightBars) evaluateAsset("right", rightAssetKey, rightBars, rightDecimals);
-
-    if (statusTag) {
-      if (leftBars || rightBars) {
-        statusTag.textContent = "LIVE • CLOUDFLARE DIRECT FEED";
-        statusTag.className = "live-tag mono";
-      } else {
-        statusTag.textContent = "FEED RETRYING...";
-        statusTag.className = "live-tag warn mono";
-      }
-    }
-    renderLedgerStats();
-  }
-
-  setInterval(pollEngine, 4000);
-  pollEngine();
-
-  // Modal & Excel Export Handlers
-  const modal = document.getElementById("history-modal");
-  document.getElementById("btn-open-history")?.addEventListener("click", () => {
-    const tbody = document.getElementById("history-tbody");
-    if (tbody) {
-      tbody.innerHTML =
-        closedTrades.length === 0
-          ? `<tr><td colspan="8" style="text-align:center;padding:24px;color:#94a3b8;">No closed simulated paper trades recorded yet.</td></tr>`
-          : closedTrades
-              .map(
-                (t) => `
-              <tr>
-                <td><strong>${t.asset}</strong></td>
-                <td style="color:${t.dir === "LONG" ? "#34d399" : "#f87171"};font-weight:800;">${t.dir}</td>
-                <td>${t.setup}</td>
-                <td>${t.entry}</td>
-                <td>${t.exit}</td>
-                <td style="color:${t.r >= 0 ? "#34d399" : "#f87171"};font-weight:800;">${t.r >= 0 ? "+" : ""}${t.r}R</td>
-                <td>${t.reason}</td>
-                <td>${t.closedIst} IST</td>
-              </tr>`
-              )
-              .join("");
-    }
-    if (modal) modal.style.display = "flex";
-  });
-
-  document.getElementById("btn-close-history")?.addEventListener("click", () => {
-    if (modal) modal.style.display = "none";
-  });
-
-  document.getElementById("btn-export-excel")?.addEventListener("click", () => {
-    if (typeof XLSX === "undefined") {
-      alert("Excel library loading, please click again in 2 seconds.");
-      return;
-    }
-    const rows =
-      closedTrades.length > 0
-        ? closedTrades.map((t) => ({
-            Asset: t.asset,
-            Name: t.name,
-            Direction: t.dir,
-            Setup: t.setup,
-            Entry: t.entry,
-            Exit: t.exit,
-            Realized_R: t.r,
-            Exit_Reason: t.reason,
-            Closed_UTC: t.closedUtc,
-            Closed_IST: t.closedIst,
-            Mode: "SIMULATED PAPER TRADE - EDUCATIONAL ONLY"
-          }))
-        : [
-            {
-              Asset: "INFO",
-              Name: "No closed paper trades yet",
-              Mode: "SIMULATED PAPER TRADE - EDUCATIONAL ONLY"
+          const bars = [];
+          for (let i = 0; i < quote.close.length; i++) {
+            const c = quote.close[i];
+            const h = quote.high[i];
+            const l = quote.low[i];
+            if (c != null && h != null && l != null) {
+              bars.push({ high: h, low: l, close: c, prevClose: metaPrev });
             }
-          ];
+          }
+          if (bars.length < 15) throw new Error("Insufficient intraday bars");
+          return bars;
+        };
 
-    const wb = XLSX.utils.book_new();
-    const ws = XLSX.utils.json_to_sheet(rows);
-    XLSX.utils.book_append_sheet(wb, ws, "WSM_8Asset_Paper_Ledger");
-    const today = new Date().toISOString().slice(0, 10);
-    XLSX.writeFile(wb, `WSM_8Asset_Paper_Ledger_${today}.xlsx`);
-  });
-</script>
+        try {
+          return await tryYahoo(cfg.symbol);
+        } catch {
+          return await tryYahoo(cfg.fallback);
+        }
+      }
+
+      function computeZones(bars, decimals) {
+        const recent = bars.slice(-48);
+        const lastBar = recent[recent.length - 1];
+        const firstBar = recent[0];
+        const price = lastBar.close;
+        const refClose = lastBar.prevClose || firstBar.close;
+        const pct = refClose ? ((price - refClose) / refClose) * 100 : 0;
+
+        let atrSum = 0;
+        for (let i = 1; i < recent.length; i++) {
+          const tr = Math.max(
+            recent[i].high - recent[i].low,
+            Math.abs(recent[i].high - recent[i - 1].close),
+            Math.abs(recent[i].low - recent[i - 1].close)
+          );
+          atrSum += tr;
+        }
+        const atr = atrSum / Math.max(recent.length - 1, 1);
+
+        const swingHigh = Math.max(...recent.map((b) => b.high));
+        const swingLow = Math.min(...recent.map((b) => b.low));
+
+        const supplyTop = swingHigh;
+        const supplyBot = Math.max(swingHigh - atr * 0.65, price + atr * 0.15);
+        const demandTop = Math.min(swingLow + atr * 0.65, price - atr * 0.15);
+        const demandBot = swingLow;
+
+        const fmt = (n) =>
+          n.toLocaleString("en-US", {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+          });
+
+        let note = "Price consolidating between intraday zones";
+        const span = Math.max(swingHigh - swingLow, 0.0001);
+        const pos = (price - swingLow) / span;
+        if (pos >= 0.82) note = "Testing upper supply zone (resistance area)";
+        else if (pos <= 0.18) note = "Testing lower demand zone (support area)";
+        else if (pos > 0.55) note = "Trading in upper half of intraday range";
+        else note = "Trading in lower half of intraday range";
+
+        return {
+          priceText: fmt(price),
+          pct,
+          pctText: `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`,
+          supplyText: `${fmt(supplyBot)} — ${fmt(supplyTop)}`,
+          demandText: `${fmt(demandBot)} — ${fmt(demandTop)}`,
+          rangeText: `${fmt(swingLow)} – ${fmt(swingHigh)}`,
+          note,
+        };
+      }
+
+      async function refreshSide(side, assetKey, customDecimals) {
+        const cfg = ASSET_CONFIG[assetKey] || ASSET_CONFIG.GOLD;
+        const dec = customDecimals !== null ? customDecimals : cfg.decimals;
+        try {
+          const bars = await fetchBars(assetKey);
+          const z = computeZones(bars, dec);
+
+          const elPrice = document.getElementById(`${side}-price`);
+          const elPct = document.getElementById(`${side}-pct`);
+          const elSup = document.getElementById(`${side}-supply`);
+          const elDem = document.getElementById(`${side}-demand`);
+          const elRng = document.getElementById(`${side}-range`);
+          const elNote = document.getElementById(`${side}-note`);
+
+          if (elPrice) elPrice.textContent = z.priceText;
+          if (elPct) {
+            elPct.textContent = z.pctText;
+            elPct.className = `pct-pill mono ${z.pct >= 0 ? "up" : "down"}`;
+          }
+          if (elSup) elSup.textContent = z.supplyText;
+          if (elDem) elDem.textContent = z.demandText;
+          if (elRng) elRng.textContent = z.rangeText;
+          if (elNote) elNote.textContent = z.note;
+
+          const statusEl = document.getElementById("feed-status");
+          if (statusEl) {
+            statusEl.textContent = "LIVE DATA";
+            statusEl.style.color = "#34d399";
+          }
+        } catch {
+          const statusEl = document.getElementById("feed-status");
+          if (statusEl) {
+            statusEl.textContent = "SYNCING FEED";
+            statusEl.style.color = "#fbbf24";
+          }
+        }
+      }
+
+      function pollAll() {
+        refreshSide("left", leftAssetKey, leftDecimalsProp);
+        refreshSide("right", rightAssetKey, rightDecimalsProp);
+      }
+
+      pollAll();
+      setInterval(pollAll, 5000);
+    </script>
   </body>
 </html>
