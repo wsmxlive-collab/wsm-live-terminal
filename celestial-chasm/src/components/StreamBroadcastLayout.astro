@@ -77,8 +77,8 @@ const tvSymbolMap: Record<string, string> = {
   US500: "CAPITALCOM:US500",
 };
 
-const leftTvSymbol = props.leftSymbol || tvSymbolMap[leftAssetKey] || "OANDA:XAUUSD";
-const rightTvSymbol = props.rightSymbol || tvSymbolMap[rightAssetKey] || "OANDA:XAGUSD";
+const leftTvSymbol = tvSymbolMap[leftAssetKey] || props.leftSymbol || "OANDA:XAUUSD";
+const rightTvSymbol = tvSymbolMap[rightAssetKey] || props.rightSymbol || "OANDA:XAGUSD";
 
 const newsMarket =
   props.newsMarket ||
